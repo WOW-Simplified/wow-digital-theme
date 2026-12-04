@@ -1,0 +1,508 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "1856px",
+      "wideSize": "1856px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "palette": [
+        {
+          "slug": "brand",
+          "name": "Marca (secondary 500)",
+          "color": "#6b807f"
+        },
+        {
+          "slug": "primary-100",
+          "name": "Primary 100",
+          "color": "#e8ecf1"
+        },
+        {
+          "slug": "primary-200",
+          "name": "Primary 200",
+          "color": "#d6dfe7"
+        },
+        {
+          "slug": "primary-300",
+          "name": "Primary 300",
+          "color": "#b9c9d7"
+        },
+        {
+          "slug": "primary-400",
+          "name": "Primary 400",
+          "color": "#97aec3"
+        },
+        {
+          "slug": "primary-500",
+          "name": "Primary 500",
+          "color": "#7e96b3"
+        },
+        {
+          "slug": "primary-600",
+          "name": "Primary 600",
+          "color": "#677da1"
+        },
+        {
+          "slug": "primary-700",
+          "name": "Primary 700",
+          "color": "#607195"
+        },
+        {
+          "slug": "primary-800",
+          "name": "Primary 800",
+          "color": "#525e7b"
+        },
+        {
+          "slug": "primary-900",
+          "name": "Primary 900",
+          "color": "#454f63"
+        },
+        {
+          "slug": "primary-200-20",
+          "name": "Primary 200 20",
+          "color": "#d6dfe733"
+        },
+        {
+          "slug": "secondary-100",
+          "name": "Secondary 100",
+          "color": "#f3f6f6"
+        },
+        {
+          "slug": "secondary-200",
+          "name": "Secondary 200",
+          "color": "#e5ebeb"
+        },
+        {
+          "slug": "secondary-300",
+          "name": "Secondary 300",
+          "color": "#d1dbda"
+        },
+        {
+          "slug": "secondary-400",
+          "name": "Secondary 400",
+          "color": "#9cafae"
+        },
+        {
+          "slug": "secondary-500",
+          "name": "Secondary 500",
+          "color": "#6b807f"
+        },
+        {
+          "slug": "secondary-600",
+          "name": "Secondary 600",
+          "color": "#4b6360"
+        },
+        {
+          "slug": "secondary-700",
+          "name": "Secondary 700",
+          "color": "#37514f"
+        },
+        {
+          "slug": "secondary-800",
+          "name": "Secondary 800",
+          "color": "#1f3734"
+        },
+        {
+          "slug": "secondary-900",
+          "name": "Secondary 900",
+          "color": "#112727"
+        },
+        {
+          "slug": "background-100",
+          "name": "Background 100",
+          "color": "#f6f9fc"
+        },
+        {
+          "slug": "background-200",
+          "name": "Background 200",
+          "color": "#f3f6f9"
+        },
+        {
+          "slug": "background-300",
+          "name": "Background 300",
+          "color": "#eff2f5"
+        },
+        {
+          "slug": "background-400",
+          "name": "Background 400",
+          "color": "#e7ebee"
+        },
+        {
+          "slug": "background-500",
+          "name": "Background 500",
+          "color": "#dce0e3"
+        },
+        {
+          "slug": "background-600",
+          "name": "Background 600",
+          "color": "#d1d5d8"
+        },
+        {
+          "slug": "background-700",
+          "name": "Background 700",
+          "color": "#c9cdd0"
+        },
+        {
+          "slug": "background-800",
+          "name": "Background 800",
+          "color": "#c1c6c9"
+        },
+        {
+          "slug": "background-900",
+          "name": "Background 900",
+          "color": "#b9bec1"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "black",
+          "name": "Black",
+          "color": "#000000"
+        },
+        {
+          "slug": "greyscale-100",
+          "name": "Greyscale 100",
+          "color": "#f5f5f5"
+        },
+        {
+          "slug": "greyscale-200",
+          "name": "Greyscale 200",
+          "color": "#e6e6e6"
+        },
+        {
+          "slug": "greyscale-300",
+          "name": "Greyscale 300",
+          "color": "#d3d3d3"
+        },
+        {
+          "slug": "greyscale-400",
+          "name": "Greyscale 400",
+          "color": "#a3a3a3"
+        },
+        {
+          "slug": "greyscale-500",
+          "name": "Greyscale 500",
+          "color": "#727272"
+        },
+        {
+          "slug": "greyscale-600",
+          "name": "Greyscale 600",
+          "color": "#535353"
+        },
+        {
+          "slug": "greyscale-700",
+          "name": "Greyscale 700",
+          "color": "#404040"
+        },
+        {
+          "slug": "greyscale-800",
+          "name": "Greyscale 800",
+          "color": "#272727"
+        },
+        {
+          "slug": "greyscale-900",
+          "name": "Greyscale 900",
+          "color": "#1a1a1a"
+        },
+        {
+          "slug": "alerts-success-100",
+          "name": "Alerts Success 100",
+          "color": "#e6f5e8"
+        },
+        {
+          "slug": "alerts-success-200",
+          "name": "Alerts Success 200",
+          "color": "#c1e6c7"
+        },
+        {
+          "slug": "alerts-success-300",
+          "name": "Alerts Success 300",
+          "color": "#82cc8e"
+        },
+        {
+          "slug": "alerts-warning-100",
+          "name": "Alerts Warning 100",
+          "color": "#faf3d8"
+        },
+        {
+          "slug": "alerts-warning-200",
+          "name": "Alerts Warning 200",
+          "color": "#f4e29d"
+        },
+        {
+          "slug": "alerts-warning-300",
+          "name": "Alerts Warning 300",
+          "color": "#e8c53a"
+        },
+        {
+          "slug": "alerts-danger-100",
+          "name": "Alerts Danger 100",
+          "color": "#fddfdf"
+        },
+        {
+          "slug": "alerts-danger-200",
+          "name": "Alerts Danger 200",
+          "color": "#faafaf"
+        },
+        {
+          "slug": "alerts-danger-300",
+          "name": "Alerts Danger 300",
+          "color": "#f55e5e"
+        }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "slug": "primary",
+          "name": "Primary",
+          "fontFamily": "\"Zalando Sans Expanded\", system-ui, sans-serif"
+        },
+        {
+          "slug": "secondary",
+          "name": "Secondary",
+          "fontFamily": "\"Zalando Sans\", system-ui, sans-serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "super",
+          "name": "Super",
+          "size": "var(--wow-font-size-super)"
+        },
+        {
+          "slug": "large",
+          "name": "Large",
+          "size": "var(--wow-font-size-large)"
+        },
+        {
+          "slug": "h-1",
+          "name": "H1",
+          "size": "var(--wow-font-size-h1)"
+        },
+        {
+          "slug": "h-2",
+          "name": "H2",
+          "size": "var(--wow-font-size-h2)"
+        },
+        {
+          "slug": "h-3",
+          "name": "H3",
+          "size": "var(--wow-font-size-h3)"
+        },
+        {
+          "slug": "h-4",
+          "name": "H4",
+          "size": "var(--wow-font-size-h4)"
+        },
+        {
+          "slug": "subtitle",
+          "name": "Subtitle",
+          "size": "var(--wow-font-size-subtitle)"
+        },
+        {
+          "slug": "body-large",
+          "name": "Body Large",
+          "size": "var(--wow-font-size-body-large)"
+        },
+        {
+          "slug": "body",
+          "name": "Body",
+          "size": "var(--wow-font-size-body)"
+        },
+        {
+          "slug": "notes",
+          "name": "Notes",
+          "size": "var(--wow-font-size-notes)"
+        },
+        {
+          "slug": "extra",
+          "name": "Extra",
+          "size": "var(--wow-font-size-extra)"
+        },
+        {
+          "slug": "micro",
+          "name": "Micro",
+          "size": "var(--wow-font-size-micro)"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
+      "defaultSpacingSizes": false,
+      "spacingScale": {
+        "steps": 0
+      },
+      "spacingSizes": [
+        {
+          "slug": "8",
+          "name": "8",
+          "size": "8px"
+        },
+        {
+          "slug": "16",
+          "name": "16",
+          "size": "16px"
+        },
+        {
+          "slug": "24",
+          "name": "24",
+          "size": "24px"
+        },
+        {
+          "slug": "32",
+          "name": "32",
+          "size": "32px"
+        },
+        {
+          "slug": "40",
+          "name": "40",
+          "size": "40px"
+        },
+        {
+          "slug": "48",
+          "name": "48",
+          "size": "48px"
+        },
+        {
+          "slug": "56",
+          "name": "56",
+          "size": "56px"
+        },
+        {
+          "slug": "64",
+          "name": "64",
+          "size": "64px"
+        },
+        {
+          "slug": "72",
+          "name": "72",
+          "size": "72px"
+        },
+        {
+          "slug": "80",
+          "name": "80",
+          "size": "80px"
+        },
+        {
+          "slug": "88",
+          "name": "88",
+          "size": "88px"
+        },
+        {
+          "slug": "112",
+          "name": "112",
+          "size": "112px"
+        },
+        {
+          "slug": "120",
+          "name": "120",
+          "size": "120px"
+        },
+        {
+          "slug": "136",
+          "name": "136",
+          "size": "136px"
+        },
+        {
+          "slug": "160",
+          "name": "160",
+          "size": "160px"
+        },
+        {
+          "slug": "200",
+          "name": "200",
+          "size": "200px"
+        }
+      ]
+    },
+    "custom": {
+      "radius": {
+        "8": "8px",
+        "16": "16px",
+        "24": "24px",
+        "32": "32px"
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--white)",
+      "text": "var(--wp--preset--color--primary-900)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--primary)",
+      "fontSize": "var(--wp--preset--font-size--body)",
+      "lineHeight": "var(--wow-line-height-I)",
+      "fontWeight": "400"
+    },
+    "spacing": {
+      "blockGap": "0",
+      "padding": {
+        "left": "var(--wow-page-padding)",
+        "right": "var(--wow-page-padding)"
+      }
+    },
+    "elements": {
+      "h1": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h-1)",
+          "lineHeight": "var(--wow-line-height-C)",
+          "fontWeight": "400"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h-2)",
+          "lineHeight": "var(--wow-line-height-D)",
+          "fontWeight": "400"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h-3)",
+          "lineHeight": "var(--wow-line-height-E)",
+          "fontWeight": "400"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h-4)",
+          "lineHeight": "var(--wow-line-height-F)",
+          "fontWeight": "400"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--subtitle)",
+          "lineHeight": "var(--wow-line-height-G)",
+          "fontWeight": "400"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--body-large)",
+          "lineHeight": "var(--wow-line-height-H)",
+          "fontWeight": "400"
+        }
+      }
+    },
+    "css": ":root{--wow-font-size-super:72px;--wow-font-size-large:48px;--wow-font-size-h1:40px;--wow-font-size-h2:32px;--wow-font-size-h3:24px;--wow-font-size-h4:20px;--wow-font-size-subtitle:16px;--wow-font-size-body-large:16px;--wow-font-size-body:16px;--wow-font-size-notes:14px;--wow-font-size-extra:12px;--wow-font-size-micro:10px;--wow-line-height-A:96px;--wow-line-height-B:72px;--wow-line-height-C:64px;--wow-line-height-D:56px;--wow-line-height-E:40px;--wow-line-height-F:32px;--wow-line-height-G:24px;--wow-line-height-H:24px;--wow-line-height-I:24px;--wow-line-height-J:16px;--wow-page-padding:16px}@media (min-width:1024px){:root{--wow-font-size-super:80px;--wow-font-size-large:56px;--wow-font-size-h1:48px;--wow-font-size-h2:40px;--wow-font-size-h3:32px;--wow-font-size-h4:24px;--wow-font-size-subtitle:20px;--wow-font-size-body-large:16px;--wow-font-size-body:16px;--wow-font-size-notes:14px;--wow-font-size-extra:12px;--wow-font-size-micro:10px;--wow-line-height-A:104px;--wow-line-height-B:80px;--wow-line-height-C:72px;--wow-line-height-D:64px;--wow-line-height-E:56px;--wow-line-height-F:40px;--wow-line-height-G:32px;--wow-line-height-H:24px;--wow-line-height-I:24px;--wow-line-height-J:16px;--wow-page-padding:32px}}@media (min-width:1536px){:root{--wow-font-size-super:88px;--wow-font-size-large:72px;--wow-font-size-h1:64px;--wow-font-size-h2:56px;--wow-font-size-h3:40px;--wow-font-size-h4:32px;--wow-font-size-subtitle:24px;--wow-font-size-body-large:20px;--wow-font-size-body:16px;--wow-font-size-notes:14px;--wow-font-size-extra:12px;--wow-font-size-micro:10px;--wow-line-height-A:112px;--wow-line-height-B:96px;--wow-line-height-C:88px;--wow-line-height-D:80px;--wow-line-height-E:64px;--wow-line-height-F:48px;--wow-line-height-G:40px;--wow-line-height-H:32px;--wow-line-height-I:24px;--wow-line-height-J:16px;--wow-page-padding:32px}}"
+  }
+}

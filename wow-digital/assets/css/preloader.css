@@ -1,0 +1,142 @@
+/* Loading page (pré-carregamento) da página inicial, decisão P-018. */
+.wow-preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	overflow: clip; /* o logótipo é maior do que o ecrã (846 de largura aos 375): nada pode sair e alargar o viewport no telemóvel */
+	contain: paint;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: var(--wp--preset--color--primary-900);
+}
+
+/* Só aparece com JavaScript (a classe wow-loading vem do <head>). Sem o script, desaparece sozinho ao fim de 4 s. */
+html.js.wow-loading .wow-preloader {
+	display: flex;
+	animation: wow-preloader-failsafe 0s linear 4s forwards;
+}
+
+html.js.wow-loading {
+	overflow: hidden;
+}
+
+.wow-preloader__logo {
+	display: block;
+	width: auto;
+	height: 40px; /* proporção 851:206 */
+	overflow: visible; /* as ondas saem do logótipo */
+}
+
+.wow-preloader__letter {
+	fill: var(--wp--preset--color--white);
+}
+
+/* Onda: cópias do "O" que crescem a partir do centro e desvanecem (um só pulso, 0,9 s). */
+.wow-preloader__wave {
+	fill: var(--wp--preset--color--primary-800);
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: wow-wave 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wow-preloader__wave--2 {
+	animation-delay: 0.15s;
+}
+
+@keyframes wow-wave {
+	0% {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(5);
+	}
+}
+
+@keyframes wow-preloader-failsafe {
+	to {
+		visibility: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wow-preloader__wave {
+		animation: none;
+	}
+}
+
+/* ---------- Versão 2: logótipo grande em contorno; o "O" enche e faz "clique" (decisão P-020) ---------- */
+.wow-preloader[data-variant='2'] {
+	overflow: hidden;
+}
+
+/* Medidas do Figma (Loading Page 1 Entry): altura do logótipo = 856,6 de 944 (90,7 % da altura); o "O" fica a 64,3 % da largura,
+   centrado na vertical. Em ecrãs estreitos o "O" ocupa a largura e fica ao centro. */
+.wow-preloader__big {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	height: min(90.7vh, 85vw);
+	width: auto;
+	aspect-ratio: 851 / 206;
+	overflow: visible;
+	transform: translate(-50%, -50%);
+}
+
+@media (min-width: 1024px) {
+	.wow-preloader__big {
+		left: 64.3%;
+		height: 90.7vh;
+	}
+}
+
+.wow-preloader__shape path,
+.wow-preloader__o-base {
+	fill: var(--wp--preset--color--primary-800);
+	fill-opacity: 0;
+	stroke: var(--wp--preset--color--primary-800);
+	stroke-width: 5px; /* Figma: contorno de 5 px, primary/800 */
+	vector-effect: non-scaling-stroke;
+}
+
+.wow-preloader__o-fill {
+	fill: var(--wp--preset--color--primary-800); /* "O" carregado: Main/primary/800 */
+}
+
+
+/* Texto "DIGITAL EXPERIENCES" (Figma: 280 x 56, Zalando Sans Expanded Medium 32,2/28, branco, em 189 x 444 de 1920 x 944). */
+.wow-preloader__text {
+	position: absolute;
+	left: 9.84vw; /* 189 / 1920 */
+	top: 47.03vh; /* 444 / 944 */
+	margin: 0;
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: max(16px, 1.678vw); /* 32,2 / 1920 */
+	font-weight: 500;
+	line-height: 0.8684; /* 27,99 / 32,2 */
+	letter-spacing: 0;
+	text-align: left;
+	white-space: nowrap;
+}
+
+/* Sem desenho mobile: o texto fica em baixo à esquerda, na margem de 16. */
+@media (max-width: 1023.98px) {
+	.wow-preloader__text {
+		top: auto;
+		left: 16px;
+		bottom: 24px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+}
+
+/* As linhas do texto entram com fade-in-up e blur (preloader.js); sem animação ficam visíveis. */
+.wow-preloader__line {
+	display: block;
+	opacity: 0;
+}

@@ -1,0 +1,225 @@
+/*
+ * Secção 6 (full-solution). Figma: frames "full-solution" (40031130:4442 no desktop, 40031134:6403 no tablet e 40031134:6856 no mobile),
+ * full-solution (40031130:5790), full-solution-2 (40031161:3762, o fim do scroll) e text-solutions-blocks (40031161:3868).
+ * Inspiração do motion: aspensearch.com, secção "Connecting top-tier talent": coluna sticky, sem JavaScript de scroll.
+ *
+ * Duas partes: o bloco fixo (título, texto e botão) e a coluna da direita, onde o texto rosa fica fixo (sticky) e as seis
+ * soluções sobem por cima dele. Desktop (>= 1536): lado a lado, o bloco fixo também é sticky. Tablet (1024–1535) e mobile:
+ * o bloco fixo fica em cima, em fluxo normal, e a coluna da direita vem a seguir (decisão P-034).
+ */
+.wow-solution {
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary-900);
+}
+
+/* ---------- Bloco fixo (mobile: 568 = 80 + 192 + 64 + 152 + 80) ---------- */
+.wow-solution__fixed {
+	display: flex;
+	flex-direction: column;
+	gap: 64px;
+	box-sizing: border-box;
+	padding: 80px var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--primary-100);
+}
+
+.wow-solution__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 500;
+	line-height: var(--wow-line-height-C);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-solution__aside {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.wow-solution__lead {
+	width: 100%;
+	/* Mobile: o Figma fixa 72 de altura (3 linhas); com a largura de 343 o texto tem 4 e transborda para o espaço de 40 antes do botão. */
+	height: 72px;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* ---------- Coluna da direita ---------- */
+.wow-solution__right {
+	position: relative;
+	background: var(--wp--preset--color--primary-900);
+}
+
+/* Texto: fica fixo no topo enquanto a lista sobe por cima. A cor rosa é um marcador (como as imagens), até haver imagem. */
+.wow-solution__text {
+	position: sticky;
+	top: 0;
+	box-sizing: border-box;
+	height: 784px;
+	padding: 48px var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--alerts-danger-200);
+	color: var(--wp--preset--color--primary-900);
+}
+
+.wow-solution__quote {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-4);
+	font-weight: 300;
+	line-height: var(--wow-line-height-F);
+	letter-spacing: 0;
+}
+
+/* A primeira parte da frase é Medium Itálico e herda o tamanho da frase: 20/32 mobile, 24/40 tablet, 32/48 desktop (Figma). */
+.wow-solution__quote em {
+	font-style: italic;
+	font-weight: 500;
+}
+
+.wow-solution__list {
+	position: relative;
+	z-index: 1;
+	background: var(--wp--preset--color--primary-900);
+	color: var(--wp--preset--color--white);
+}
+
+/* Cartão. O contorno de 1 px fica dentro do respiro (como no Figma). Mobile: respiro de 32, coluna, altura natural (520 ou 544). */
+.wow-solution__item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	box-sizing: border-box;
+	padding: calc(var(--wp--preset--spacing--32) - 1px) var(--wp--preset--spacing--32) var(--wp--preset--spacing--32);
+	border-top: 1px solid var(--wp--preset--color--primary-500);
+}
+
+.wow-solution__copy {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--24);
+	min-width: 0;
+}
+
+.wow-solution__head {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-solution__body {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* Marcador: cor alerts-danger/200 do Figma, até haver imagens reais. */
+.wow-solution__image {
+	flex: none;
+	height: 296px;
+	background: var(--wp--preset--color--alerts-danger-200);
+}
+
+/* ---------- Tablet: 1024–1535 (bloco fixo em cima; cartões em linha) ---------- */
+@media (min-width: 1024px) {
+	.wow-solution__fixed {
+		padding-inline: var(--wp--preset--spacing--32);
+	}
+
+	.wow-solution__title {
+		font-size: var(--wp--preset--font-size--super);
+		line-height: var(--wow-line-height-A);
+	}
+
+	/* Texto de 463 alinhado à direita da largura útil (497 + 463 = 960 aos 1024). */
+	.wow-solution__aside {
+		width: 463px;
+		margin-left: auto;
+	}
+
+	.wow-solution__lead {
+		height: auto;
+	}
+
+	.wow-solution__text {
+		/* Tablet: texto de 464 alinhado à direita (528 + 464 = 992 aos 1024). */
+		padding-inline: calc(100% - 496px) var(--wp--preset--spacing--32);
+	}
+
+	.wow-solution__item {
+		padding-block: calc(var(--wp--preset--spacing--40) - 1px) var(--wp--preset--spacing--40);
+		flex-direction: row;
+		gap: 240px;
+		height: 400px;
+	}
+
+	.wow-solution__body {
+		margin-top: auto;
+	}
+
+	.wow-solution__image {
+		width: 320px;
+		height: 320px;
+	}
+}
+
+/* ---------- Desktop: >= 1536 (duas colunas; o bloco fixo também é sticky) ---------- */
+@media (min-width: 1536px) {
+	.wow-solution {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+	}
+
+	/* 944 no Figma = 100vh. */
+	.wow-solution__fixed {
+		position: sticky;
+		top: 0;
+		gap: var(--wp--preset--spacing--32);
+		height: 100svh;
+		padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--32) 80px;
+	}
+
+	.wow-solution__aside {
+		flex: 1;
+		justify-content: flex-end;
+		width: auto;
+		margin-left: 0;
+		padding: 0 141px 0 315px;
+	}
+
+	.wow-solution__text {
+		padding-inline: 331px var(--wp--preset--spacing--32);
+	}
+
+	/* Desktop: 40 de respiro à esquerda (coluna de 328); tablet e mobile têm 32. */
+	.wow-solution__item {
+		padding-left: var(--wp--preset--spacing--40);
+	}
+
+	/* 784 = 100vh − 160: no início só se vê a faixa de 160 do primeiro cartão. */
+	.wow-solution__text {
+		height: calc(100svh - 160px);
+	}
+}
+
+/* Antes de entrar (solution.js, P-048): escondido; sem JavaScript, sem GSAP ou com falha fica sempre visível. */
+html.js:not(.wow-no-reveal) .wow-solution__image {
+	visibility: hidden;
+}

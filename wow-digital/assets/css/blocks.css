@@ -1,0 +1,322 @@
+/*
+ * Secção 5 (hospitality-blocks). Figma: hospitality-blocks (40031130:5194), hospitality-blocks-experience-example (5254),
+ * hospitality-blocks-info (5336) e os frames "hospitality-blocks" do tablet (40031134:6326) e do mobile (40031134:6781).
+ * Inspiração do motion: brandonyasin.com/about (cartões de valores).
+ *
+ * Mobile e tablet: carrossel horizontal com "+" em cada cartão. Desktop (>= 1536): sem "+"; o hover (ou o foco) numa coluna
+ * faz da imagem o fundo da secção, os cartões ficam em contorno e o ativo enche com o texto (decisão P-031).
+ */
+.wow-blocks {
+	position: relative;
+	overflow: hidden;
+	padding: 80px 0 160px; /* mobile: 80 em cima, 160 em baixo */
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary-900);
+	--wow-blocks-ease: cubic-bezier(0.87, 0, 0.13, 1); /* a do site de inspiração */
+	--wow-blocks-pad: 24px; /* respiro do cartão */
+}
+
+/* ---------- Fundo (só no desktop) ---------- */
+.wow-blocks__bg {
+	display: none;
+}
+
+/* ---------- Carrossel (mobile e tablet) ---------- */
+.wow-blocks__row {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: var(--wp--preset--spacing--16);
+	padding-inline: var(--wp--preset--spacing--16);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--wp--preset--spacing--16);
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.wow-blocks__row::-webkit-scrollbar {
+	display: none;
+}
+
+.wow-blocks__row.is-dragging {
+	cursor: grabbing;
+	scroll-snap-type: none;
+}
+
+.wow-blocks__card {
+	flex: 0 0 251px;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	scroll-snap-align: start;
+	outline: none;
+}
+
+.wow-blocks__title,
+.wow-blocks__head {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	letter-spacing: 0;
+}
+
+.wow-blocks__box {
+	position: relative;
+	height: 376px; /* mobile 251 x 376 */
+	overflow: hidden;
+}
+
+.wow-blocks__image {
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--alerts-danger-200); /* marcador: danger/200 do Figma */
+	background-position: center;
+	background-size: cover;
+	transition: opacity 0.75s var(--wow-blocks-ease);
+}
+
+.wow-blocks__image.has-image {
+	background-color: var(--wp--preset--color--primary-900);
+}
+
+.wow-blocks__frame {
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--wp--preset--color--white);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s var(--wow-blocks-ease);
+}
+
+/* Painel que enche o cartão ativo: entra por recorte, de cima para baixo (como no site de inspiração). */
+.wow-blocks__panel {
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--primary-900);
+	clip-path: inset(0 0 100% 0);
+	transition: clip-path 0.6s var(--wow-blocks-ease);
+}
+
+.wow-blocks__head,
+.wow-blocks__text {
+	position: absolute;
+	left: var(--wow-blocks-pad);
+	right: var(--wow-blocks-pad);
+	color: var(--wp--preset--color--white);
+	opacity: 0;
+	transition: opacity 0.3s var(--wow-blocks-ease);
+}
+
+.wow-blocks__head {
+	top: var(--wow-blocks-pad);
+}
+
+.wow-blocks__text {
+	bottom: var(--wow-blocks-pad);
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	letter-spacing: 0;
+	transform: translateY(16px);
+	transition: opacity 0.3s var(--wow-blocks-ease), transform 0.6s var(--wow-blocks-ease);
+}
+
+/* "+" (tablet e mobile): abre o cartão. Figma: 24 x 24 no canto superior direito. */
+.wow-blocks__plus {
+	position: absolute;
+	top: var(--wow-blocks-pad);
+	right: var(--wow-blocks-pad);
+	z-index: 2;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	background: var(--wp--preset--color--primary-900);
+	cursor: pointer;
+	-webkit-mask: url("../icons/indicators-actions-plus.svg") center / contain no-repeat;
+	mask: url("../icons/indicators-actions-plus.svg") center / contain no-repeat;
+	transition: transform 0.45s var(--wow-blocks-ease), background-color 0.3s var(--wow-blocks-ease);
+}
+
+.wow-blocks__card.is-open .wow-blocks__plus {
+	background: var(--wp--preset--color--white);
+	transform: rotate(45deg);
+}
+
+.wow-blocks__card.is-open .wow-blocks__panel {
+	clip-path: inset(0);
+}
+
+.wow-blocks__card.is-open .wow-blocks__head,
+.wow-blocks__card.is-open .wow-blocks__text {
+	opacity: 1;
+	transition-delay: 0.25s;
+}
+
+.wow-blocks__card.is-open .wow-blocks__text {
+	transform: none;
+}
+
+.wow-blocks__cta {
+	display: none; /* mobile: o botão não está no desenho */
+	position: absolute;
+	bottom: 88px; /* Figma: 640 de 768 */
+	left: 1428px; /* centrado entre as colunas 3 e 4 (faixa de 1856, a começar aos 32) */
+	transform: translateX(-50%);
+}
+
+.wow-btn--200 {
+	background: var(--wp--preset--color--primary-200);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.wow-btn--200:hover {
+	background: var(--wp--preset--color--primary-300);
+}
+
+/* ---------- Tablet: 1024+ ---------- */
+@media (min-width: 1024px) {
+	.wow-blocks {
+		padding: 80px 0 240px;
+		--wow-blocks-pad: 41px; /* 40 de respiro + 1 de contorno */
+	}
+
+	.wow-blocks__row {
+		padding-inline: var(--wp--preset--spacing--32);
+		scroll-padding-inline: var(--wp--preset--spacing--32);
+	}
+
+	.wow-blocks__card {
+		flex-basis: 452px;
+	}
+
+	.wow-blocks__box {
+		height: 664px;
+	}
+
+	.wow-blocks__text {
+		bottom: 113px; /* 112 + 1 de contorno */
+	}
+
+	.wow-blocks__plus {
+		top: 40px; /* Figma: a 40 do canto */
+		right: 40px;
+	}
+
+	.wow-blocks__cta {
+		display: inline-flex;
+	}
+}
+
+/* ---------- Desktop: >= 1536 (4 colunas na largura, com hover) ---------- */
+@media (min-width: 1536px) {
+	.wow-blocks__row {
+		overflow: visible;
+		scroll-snap-type: none;
+	}
+
+	.wow-blocks__card {
+		flex: 1 1 0;
+		min-width: 0;
+		scroll-snap-align: none;
+	}
+
+	.wow-blocks__plus {
+		display: none;
+	}
+
+	.wow-blocks__cta {
+		bottom: 104px; /* Figma: 640 de 784 */
+		left: calc(32px + (100% - 64px) * 0.75);
+		transition: opacity 0.3s var(--wow-blocks-ease), background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* Fundo: uma camada por coluna, a imagem da coluna ativa. */
+	.wow-blocks__bg {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		display: block;
+		opacity: 0;
+		transition: opacity 0.45s var(--wow-blocks-ease);
+	}
+
+	.wow-blocks__bgimg {
+		position: absolute;
+		inset: 0;
+		background: var(--wp--preset--color--alerts-danger-200);
+		background-position: center;
+		background-size: cover;
+		opacity: 0;
+		transition: opacity 0.75s var(--wow-blocks-ease);
+	}
+
+	.wow-blocks.is-active .wow-blocks__bg {
+		opacity: 1;
+	}
+
+	.wow-blocks__bgimg.is-current {
+		opacity: 1;
+	}
+
+	.wow-blocks__title {
+		transition: opacity 0.3s var(--wow-blocks-ease);
+	}
+
+	.wow-blocks.is-active .wow-blocks__title {
+		opacity: 0; /* o título passa para dentro do cartão (a branco) */
+	}
+
+	.wow-blocks.is-active .wow-blocks__image {
+		opacity: 0; /* a imagem do cartão passa a ser o fundo */
+	}
+
+	.wow-blocks.is-active .wow-blocks__frame,
+	.wow-blocks.is-active .wow-blocks__head {
+		opacity: 1;
+	}
+
+	.wow-blocks.is-active .wow-blocks__cta {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.wow-blocks__card.is-current .wow-blocks__panel {
+		clip-path: inset(0);
+	}
+
+	.wow-blocks__card.is-current .wow-blocks__text {
+		opacity: 1;
+		transform: none;
+		transition-delay: 0.25s;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wow-blocks__bg,
+	.wow-blocks__bgimg,
+	.wow-blocks__image,
+	.wow-blocks__frame,
+	.wow-blocks__panel,
+	.wow-blocks__head,
+	.wow-blocks__text,
+	.wow-blocks__title,
+	.wow-blocks__plus {
+		transition: none;
+	}
+}
+
+/* Antes de entrar (reveal, blocks.js): escondido; sem JavaScript, sem GSAP ou com falha fica sempre visível. */
+html.js:not(.wow-no-reveal) .wow-blocks__title,
+html.js:not(.wow-no-reveal) .wow-blocks__box,
+html.js:not(.wow-no-reveal) .wow-blocks__cta {
+	visibility: hidden;
+}

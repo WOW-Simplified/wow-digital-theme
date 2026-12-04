@@ -1,0 +1,362 @@
+/*
+ * Secções 8 (projects-description) e 9 (projects). Figma: frames "projects-description" e "projects" na homepage desktop (40031130:4365),
+ * tablet (40031134:6326) e mobile (40031134:6781), e os cinco "projects-*" (40031175:3942, 3963, 4014, 4035, 4056).
+ *
+ * Mobile e tablet (e o desktop sem JavaScript): "Experience, reflected in our work" em fluxo normal e, por baixo, um carrossel de scroll
+ * horizontal com os cinco projetos (um por ecrã). Desktop (>= 1536, com JavaScript): uma cena presa ao scroll (sticky) em que o quadrado
+ * cresce até ao ecrã inteiro e os projetos deslizam de lado com o scroll (inspiração: verostudio.com); ver assets/js/projects.js (P-050).
+ */
+.wow-projects {
+	background: var(--wp--preset--color--primary-100);
+	color: var(--wp--preset--color--primary-900);
+}
+
+/* ---------- Secção 8: título e texto (mobile: 672 = 160 + 352 + 160) ---------- */
+.wow-projects__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	box-sizing: border-box;
+	padding: 160px var(--wp--preset--spacing--32);
+}
+
+.wow-projects__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 500;
+	line-height: var(--wow-line-height-C);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-projects__lead {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* ---------- Secção 9: carrossel (mobile: 720) ---------- */
+.wow-projects__media {
+	position: relative;
+	height: 100svh;
+	overflow: hidden;
+}
+
+.wow-projects__track {
+	display: flex;
+	height: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.wow-projects__track::-webkit-scrollbar {
+	display: none;
+}
+
+/* Marcador: danger/200 do Figma (os cinco frames têm a mesma cor); os pares ficam danger/100 para se ver o deslize, até haver imagens. */
+.wow-projects__panel {
+	position: relative;
+	box-sizing: border-box;
+	flex: 0 0 100%;
+	padding: 16px 16px 152px;
+	background: var(--wp--preset--color--alerts-danger-200);
+	scroll-snap-align: start;
+}
+
+.wow-projects__panel.is-alt {
+	background: var(--wp--preset--color--alerts-danger-100);
+}
+
+.wow-projects__info {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+}
+
+.wow-projects__name {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 500;
+	line-height: var(--wow-line-height-D);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-projects__type,
+.wow-projects__count {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	letter-spacing: 0;
+}
+
+/* Mobile (Figma 40031185:4183): "01/05" por cima da descrição, que ocupa os 343. Em tablet e desktop ficam lado a lado. */
+.wow-projects__meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--16);
+}
+
+.wow-projects__count {
+	flex: none;
+	width: 120px;
+}
+
+.wow-projects__desc {
+	flex: none;
+	width: 100%;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* Botões por cima do carrossel (não deslizam). Mobile: barra "VIEW PROJECT" por cima de Prev / Next. */
+.wow-projects__ui {
+	position: absolute;
+	z-index: 3;
+	inset: auto 16px 16px;
+	display: flex;
+	flex-direction: column;
+	pointer-events: none;
+}
+
+.wow-projects__ui > * {
+	pointer-events: auto;
+}
+
+/* Cada projeto tem o seu botão (mobile: barra de 343 x 72 por cima de Prev / Next, que ocupam 40 + 16 de margem). */
+.wow-projects__view {
+	position: absolute;
+	z-index: 2;
+	right: 16px;
+	bottom: 56px;
+	left: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--8);
+	box-sizing: border-box;
+	height: 72px;
+	border: 1px solid var(--wp--preset--color--primary-900);
+	background: var(--wp--preset--color--primary-200-20);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--wp--preset--color--primary-900);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	text-decoration: none;
+	transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wow-projects__view:hover {
+	background: var(--wp--preset--color--primary-200);
+}
+
+.wow-projects__nav {
+	display: flex;
+}
+
+.wow-projects__nav .wow-btn {
+	flex: 1 1 0;
+	cursor: pointer;
+}
+
+/* Prev: a seta fica à frente do texto e aponta para trás. */
+.wow-projects__prev::after {
+	order: -1;
+	transform: scaleX(-1);
+}
+
+.wow-projects__nav .wow-btn[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+	pointer-events: none;
+}
+
+/* ---------- Tablet: 1024+ (1216; círculo "VIEW PROJECT" no canto; Prev / Next em baixo à direita) ---------- */
+@media (min-width: 1024px) {
+	.wow-projects__intro {
+		gap: 64px;
+	}
+
+	.wow-projects__title {
+		font-size: var(--wp--preset--font-size--super);
+		line-height: var(--wow-line-height-A);
+	}
+
+	/* Texto de 712 com a indentação de 124 (Figma). */
+	.wow-projects__lead {
+		width: 712px;
+		max-width: 100%;
+		margin-left: 124px;
+	}
+
+	.wow-projects__media {
+		height: 100svh;
+	}
+
+	.wow-projects__panel {
+		padding: 32px;
+	}
+
+	.wow-projects__name {
+		font-size: var(--wp--preset--font-size--super);
+		line-height: var(--wow-line-height-A);
+	}
+
+	.wow-projects__info {
+		width: 480px;
+	}
+
+	.wow-projects__meta {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.wow-projects__count {
+		flex: 0 0 120px;
+	}
+
+	.wow-projects__desc {
+		flex: 1 1 0;
+		width: auto;
+	}
+
+	.wow-projects__ui {
+		inset: 0;
+		display: block;
+	}
+
+	.wow-projects__view {
+		bottom: auto;
+		left: auto;
+		top: 22.5px; /* exceção aos 8px: a caixa rodada de 15° (244,9 de lado) fica encostada ao canto de cima à direita, como no Figma */
+		right: 22.5px;
+		flex-direction: column;
+		gap: 0;
+		width: 200px;
+		height: 200px;
+		border-radius: 50%;
+		transform: rotate(15deg); /* o círculo e o texto rodam 15° no sentido dos ponteiros do relógio */
+	}
+
+	.wow-projects__view span + span {
+		margin-top: -8px;
+	}
+
+	.wow-projects__nav {
+		position: absolute;
+		right: 32px;
+		bottom: 32px;
+	}
+
+	.wow-projects__nav .wow-btn {
+		flex: none;
+	}
+}
+
+/* ---------- Desktop sem JavaScript (>= 1536): o carrossel ocupa o ecrã ---------- */
+@media (min-width: 1536px) {
+	.wow-projects__media {
+		height: 100svh;
+	}
+
+	.wow-projects__view {
+		top: 32px;
+		right: 32px;
+	}
+}
+
+/*
+ * ---------- Desktop com JavaScript (>= 1536): cena presa ao scroll ----------
+ * O projects.js define a altura da secção (o scroll) e liga a animação; sem JavaScript, ou com "reduzir movimento"
+ * (.is-static), vale o carrossel de cima.
+ */
+@media (min-width: 1536px) {
+	html.js .wow-projects:not(.is-static) {
+		height: 600svh;
+	}
+
+	html.js .wow-projects:not(.is-static) .wow-projects__stage {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		overflow: hidden;
+	}
+
+	/* Secção 8: título (88/112) e texto de 501 ao lado da segunda linha, como no Figma (frame de 1112 a 404 das margens). */
+	html.js .wow-projects:not(.is-static) .wow-projects__intro {
+		position: absolute;
+		top: 160px;
+		left: 50%;
+		display: block;
+		width: 1112px;
+		height: 224px;
+		padding: 0;
+		transform: translateX(-50%);
+	}
+
+	html.js .wow-projects:not(.is-static) .wow-projects__line {
+		display: block;
+	}
+
+	html.js .wow-projects:not(.is-static) .wow-projects__line + .wow-projects__line {
+		display: inline-block;
+		width: 550px;
+		margin-left: 22px;
+	}
+
+	html.js .wow-projects:not(.is-static) .wow-projects__lead {
+		position: absolute;
+		top: 132px;
+		left: 590px;
+		width: 501px;
+		margin: 0;
+	}
+
+	/* O quadrado de 360 x 360, centrado e encostado ao fundo; o projects.js abre-o até ao ecrã inteiro. */
+	html.js .wow-projects:not(.is-static) .wow-projects__media {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		height: auto;
+		overflow: visible;
+		clip-path: inset(calc(100% - 360px) calc(50% - 180px) 0 calc(50% - 180px));
+	}
+
+	/* Os projetos ficam empilhados no mesmo sítio: cada um entra de lado por cima do anterior (o anterior não se mexe). */
+	html.js .wow-projects:not(.is-static) .wow-projects__track {
+		position: relative;
+		overflow: visible;
+		scroll-snap-type: none;
+	}
+
+	html.js .wow-projects:not(.is-static) .wow-projects__panel {
+		position: absolute;
+		inset: 0;
+		isolation: isolate; /* cada projeto é uma camada: o botão do 01 não fica por cima dos seguintes */
+	}
+}
+
+/* "Four / Seasons / Fairways" quebra em três linhas a partir do tablet; no mobile corre em duas (Figma: 112 de altura). */
+@media (max-width: 1023.98px) {
+	.wow-projects__br {
+		display: none;
+	}
+}

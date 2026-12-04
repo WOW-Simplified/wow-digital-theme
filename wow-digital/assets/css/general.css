@@ -1,0 +1,153 @@
+/*
+ * Secção 3 (general): dois blocos "Hospitality Experience" e "Strategy to Digital".
+ * Figma: frames general-default (40031130:4840), general-hospitality-hover (4866), general-strategy-hover (4853),
+ * general-button-hover (4926) e os frames "general" do tablet (40031104:3818) e do mobile (40031134:6812).
+ *
+ * Layouts (decisão P-004): mobile < 1024 e tablet 1024–1535 com os blocos empilhados; desktop >= 1536 lado a lado,
+ * com o movimento de hover em assets/js/general.js (a variável --p vai de -1 a 1).
+ */
+
+.wow-general {
+	/* Mobile: 72 em cima, 16 nos lados e em baixo (Figma 40031134:6781, frame "general": 1272 = 72 + 592 + 592 + 16). */
+	padding: 72px var(--wp--preset--spacing--16) var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--white);
+}
+
+.wow-general__row {
+	display: flex;
+	flex-direction: column;
+}
+
+.wow-general__block {
+	display: block;
+	overflow: hidden;
+	background: var(--wp--preset--color--secondary-400);
+	color: var(--wp--preset--color--primary-900);
+	/* Mobile: 592 = 16 + 260 (texto) + 40 + 260 (imagem) + 16 */
+	height: 592px;
+	/* O fundo muda no hover (desktop) com a mesma suavidade dos botões. */
+	transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wow-general__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	box-sizing: border-box;
+	height: 100%;
+	padding: var(--wp--preset--spacing--16);
+}
+
+.wow-general__text {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	height: 260px;
+	min-width: 0;
+}
+
+.wow-general__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-general__body {
+	flex: 1;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body-large);
+	font-weight: 300;
+	line-height: var(--wow-line-height-H);
+	letter-spacing: 0;
+}
+
+.wow-general__link {
+	align-self: flex-start;
+}
+
+/* "Know More": ligação de texto sem seta (o hover é o sublinhado de duas linhas, decisão P-006). */
+.wow-btn--plain::after {
+	content: none;
+}
+
+.wow-general__image {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 0;
+	/* Marcador: cor alerts-danger/100 do Figma, até haver imagens reais. */
+	background: var(--wp--preset--color--alerts-danger-100);
+}
+
+/* ---------- Tablet: 1024–1535 (blocos empilhados, texto e imagem lado a lado) ---------- */
+@media (min-width: 1024px) {
+	.wow-general {
+		padding: 112px var(--wp--preset--spacing--32);
+	}
+
+	.wow-general__block {
+		height: 496px;
+	}
+
+	.wow-general__inner {
+		flex-direction: row;
+		padding: var(--wp--preset--spacing--40);
+	}
+
+	.wow-general__text {
+		width: 404px;
+		height: 100%;
+	}
+}
+
+/* ---------- Desktop: >= 1536 (lado a lado, com hover de acordeão) ---------- */
+@media (min-width: 1536px) {
+	.wow-general__row {
+		--p: 0; /* -1: o bloco da direita aberto · 0: repouso · 1: o bloco da esquerda aberto */
+		--peek: 194px; /* faixa que sobra do outro bloco quando um está aberto (1856 - 1662) */
+
+		flex-direction: row;
+		container-type: inline-size;
+	}
+
+	.wow-general__block {
+		display: flex;
+		height: 720px;
+		/* O bloco da esquerda vai de 50 % a (100 % - faixa); o da direita ocupa o resto. */
+		flex: none;
+		width: calc(50% + var(--p) * (50% - var(--peek)));
+	}
+
+	.wow-general__block + .wow-general__block {
+		flex: 1 1 0;
+		width: auto;
+		justify-content: flex-end; /* o conteúdo fica ancorado à direita: cortado à esquerda quando comprimido */
+	}
+
+	/* O conteúdo nunca é espremido: mantém a largura de repouso (metade da linha) e só é cortado. */
+	.wow-general__inner {
+		flex: none;
+		width: max(50cqw, 100%);
+	}
+
+	.wow-general__block.is-open {
+		background: var(--wp--preset--color--secondary-300);
+	}
+}
+
+/* Sem movimento: a mudança de largura é instantânea (JS) e o fundo muda sem transição. */
+@media (prefers-reduced-motion: reduce) {
+	.wow-general__block {
+		transition: none;
+	}
+}
+
+/* Antes de entrar (general.js, P-047): escondido; sem JavaScript, sem GSAP ou com falha fica sempre visível. */
+html.js:not(.wow-no-reveal) .wow-general__image {
+	visibility: hidden;
+}

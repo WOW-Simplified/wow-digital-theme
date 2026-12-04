@@ -1,0 +1,144 @@
+/*
+ * Secção 7 (booking-system). Figma: frame "booking-system" na homepage desktop (40031130:4497), tablet (40031134:6326) e mobile (40031134:6781).
+ * Alturas 1280 / 1480 / 1440: 160 + título + 80 + conteúdo + 160. Tamanho do título: h-3 com a entrelinha E (40/64, 32/56, 24/40).
+ */
+.wow-booking {
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
+	box-sizing: border-box;
+	padding: 160px var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary-900);
+}
+
+/* A primeira linha entra indentada (32 no mobile, 124 no tablet, 315 no desktop) por um espaçador; as seguintes começam à esquerda. */
+.wow-booking__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 500;
+	line-height: var(--wow-line-height-E);
+	letter-spacing: 0;
+	--wow-booking-indent: 32px;
+	color: inherit;
+}
+
+.wow-booking__content {
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
+}
+
+.wow-booking__copy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.wow-booking__text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--24);
+}
+
+.wow-booking__p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* Mobile: botões empilhados, a toda a largura, com 1 px de linha entre eles. */
+.wow-booking__cta {
+	display: flex;
+	flex-direction: column;
+}
+
+.wow-booking__cta .wow-btn:first-child {
+	border-right-width: 1px;
+}
+
+/* Marcador: cor alerts-danger/200 do Figma, até haver imagem. */
+.wow-booking__image {
+	height: 192px;
+	background: var(--wp--preset--color--alerts-danger-200);
+}
+
+/* ---------- Tablet: 1024–1535 (coluna de 712; botões lado a lado; imagem de 960 x 536 por baixo) ---------- */
+@media (min-width: 1024px) {
+	.wow-booking {
+		padding-inline: var(--wp--preset--spacing--32);
+	}
+
+	.wow-booking__title {
+		--wow-booking-indent: 124px;
+	}
+
+	.wow-booking__copy {
+		width: 712px;
+		max-width: 100%;
+	}
+
+	.wow-booking__cta {
+		flex-direction: row;
+		align-self: flex-start;
+	}
+
+	.wow-booking__cta .wow-btn:first-child {
+		border-right-width: 0;
+		border-bottom-width: 1px;
+	}
+
+	.wow-booking__image {
+		height: 536px;
+	}
+}
+
+/* ---------- Desktop: >= 1536 (texto à esquerda com os botões no fim, imagem de 755 à direita) ---------- */
+@media (min-width: 1536px) {
+	.wow-booking__title {
+		--wow-booking-indent: 315px;
+	}
+
+	/* Bloco de 1542 centrado (189 de cada lado aos 1920): 158 + 549 + 80 + 755. */
+	.wow-booking__content {
+		flex-direction: row;
+		gap: 80px;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 1542px;
+		margin-inline: auto;
+		padding-left: 158px;
+	}
+
+	.wow-booking__copy {
+		flex: 0 0 549px;
+		width: 549px;
+		justify-content: space-between;
+	}
+
+	.wow-booking__cta {
+		align-self: flex-end;
+	}
+
+	.wow-booking__image {
+		flex: 1 1 0;
+		height: 752px;
+	}
+}
+
+/* Antes de entrar (reveal, booking.js): escondido; sem JavaScript, sem GSAP ou com falha fica sempre visível. */
+html.js:not(.wow-no-reveal) .wow-booking__image,
+html.js:not(.wow-no-reveal) .wow-booking__cta {
+	visibility: hidden;
+}
+
+/* Espaçador da primeira linha (em vez de text-indent, que o SplitText copiaria para cada linha). */
+.wow-booking__indent {
+	display: inline-block;
+	width: var(--wow-booking-indent);
+	height: 0;
+}

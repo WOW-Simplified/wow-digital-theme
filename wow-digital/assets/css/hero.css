@@ -1,0 +1,823 @@
+/*
+ * Hero (secções 1 e 2) e cabeçalho slim da página inicial.
+ *
+ * Layouts: mobile < 1024 · tablet 1024–1535 · desktop >= 1536 (decisão de 2026-12-02).
+ * Valores vindos do Figma (Hospi v.2): frames "Homepage (desktop 1920 / tablet vertical 1024 / mobile 375)".
+ * Base = versão estática (sem JS, editor, "reduzir movimento"). A versão animada só vale com html.js e sem .is-static.
+ */
+
+/* ---------- Botões ---------- */
+.wow-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--8);
+	/* No Figma o contorno de 1 px fica dentro do botão: 40 de altura = 8 + 24 + 8 (por isso o padding perde 1 px). */
+	padding: calc(var(--wp--preset--spacing--8) - 1px) calc(var(--wp--preset--spacing--16) - 1px);
+	border: 1px solid var(--wp--preset--color--primary-900);
+	border-radius: 0;
+	background: var(--wp--preset--color--primary-200-20);
+	color: var(--wp--preset--color--primary-900);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--notes);
+	font-weight: 400;
+	line-height: var(--wow-line-height-I);
+	text-decoration: none;
+	white-space: nowrap;
+	/* Desfoque ligeiro do que está por baixo, para o texto não perder legibilidade sobre a imagem. */
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	/* Hover suave: curva e duração mais lentas do que o resto dos estados. */
+	transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wow-btn::after,
+.wow-nav--overlay .wp-block-navigation__responsive-container-open::after {
+	content: "";
+	flex: none;
+	width: 24px;
+	height: 24px;
+	background: currentColor;
+	-webkit-mask: var(--wow-icon, url("../icons/arrows-long-arrow-large-right.svg")) center / contain no-repeat;
+	mask: var(--wow-icon, url("../icons/arrows-long-arrow-large-right.svg")) center / contain no-repeat;
+}
+
+.wow-btn:hover {
+	background: var(--wp--preset--color--primary-200);
+}
+
+.wow-btn:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary-900);
+	outline-offset: 2px;
+}
+
+.wow-btn--solid {
+	/* Botão do bloco B (Figma: video-starter-default / video-starter-button-hover). */
+	background: var(--wp--preset--color--primary-100);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.wow-btn--solid:hover {
+	background: var(--wp--preset--color--primary-300);
+}
+
+.wow-btn--text {
+	padding: 0;
+	border: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/*
+ * Hover das ligações só de texto (menu e botões de texto): sublinhado de duas linhas, como "Underline link hover" de
+ * neutomni.com. As duas linhas crescem da esquerda para a direita e desfasadas: a primeira (cor do texto) lidera,
+ * a segunda (cor da marca) segue 0,25 s depois. Ao sair, seguem em frente e saem pela direita, pela ordem
+ * inversa: a segunda lidera e a primeira segue. (A origem da transformação é a esquerda ao entrar e a direita ao sair.) Curva cubic-bezier(.165, .84, .44, 1); 0,8 s a líder e 0,55 s a seguidora.
+ * As cores das duas linhas são escolha minha (no site de inspiração a base é vermelha).
+ */
+.wow-nav .wp-block-navigation-item__label,
+.wow-btn--text .wow-btn__label {
+	position: relative;
+}
+
+.wow-nav .wp-block-navigation-item__label::before,
+.wow-nav .wp-block-navigation-item__label::after,
+.wow-btn--text .wow-btn__label::before,
+.wow-btn--text .wow-btn__label::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: -2px;
+	left: 0;
+	height: 1px;
+	transform: scaleX(0);
+	transform-origin: right center; /* ao sair, a linha encolhe para a direita (segue em frente) */
+}
+
+/*
+ * Com JavaScript (assets/js/underline.js) as linhas são elementos reais animados pelo GSAP, de forma contínua;
+ * as linhas em CSS acima ficam só como recurso sem JavaScript.
+ */
+html.wow-underline-js .wow-nav .wp-block-navigation-item__label::before,
+html.wow-underline-js .wow-nav .wp-block-navigation-item__label::after,
+html.wow-underline-js .wow-btn--text .wow-btn__label::before,
+html.wow-underline-js .wow-btn--text .wow-btn__label::after {
+	content: none;
+}
+
+.wow-underline {
+	position: absolute;
+	right: 0;
+	bottom: -2px;
+	left: 0;
+	height: 1px;
+	pointer-events: none;
+	will-change: transform;
+}
+
+.wow-underline--text {
+	background: currentColor; /* cor do texto */
+}
+
+
+
+.wow-underline--brand {
+	background: var(--wp--preset--color--brand); /* cor da marca */
+}
+
+/* Primeira linha (cor do texto): ao sair vem depois (0,55 s, atraso 0,25 s). */
+.wow-nav .wp-block-navigation-item__label::before,
+.wow-btn--text .wow-btn__label::before {
+	background: currentColor;
+	transition: transform 0.55s cubic-bezier(0.165, 0.84, 0.44, 1) 0.25s;
+}
+
+/* Segunda linha (cor da marca): ao sair lidera (0,8 s). */
+.wow-nav .wp-block-navigation-item__label::after,
+.wow-btn--text .wow-btn__label::after {
+	background: var(--wp--preset--color--brand);
+	transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.wow-nav a:hover .wp-block-navigation-item__label::before,
+.wow-nav a:focus-visible .wp-block-navigation-item__label::before,
+.wow-btn--text:hover .wow-btn__label::before,
+.wow-btn--text:focus-visible .wow-btn__label::before {
+	transform: scaleX(1);
+	transform-origin: left center; /* ao entrar, cresce a partir da esquerda */
+	transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.wow-nav a:hover .wp-block-navigation-item__label::after,
+.wow-nav a:focus-visible .wp-block-navigation-item__label::after,
+.wow-btn--text:hover .wow-btn__label::after,
+.wow-btn--text:focus-visible .wow-btn__label::after {
+	transform: scaleX(1);
+	transform-origin: left center;
+	transition: transform 0.55s cubic-bezier(0.165, 0.84, 0.44, 1) 0.25s;
+}
+
+.wow-btn--text:hover {
+	background: none; /* os botões de texto não mudam de fundo */
+}
+
+/*
+ * Botão de bloco completo ("Ask for a Demo" do cabeçalho slim): o hover é o preenchimento do bloco inteiro, sem sublinhado.
+ * Cor primary/200 (provisória: o Figma não tem estado de hover para este bloco); transição suave herdada de .wow-btn.
+ */
+.wow-btn--block:hover,
+.wow-btn--block:focus-visible {
+	background: var(--wp--preset--color--primary-200);
+}
+
+/* Dois botões colados: 1 px de linha entre eles. */
+.wow-btn-group {
+	display: inline-flex;
+}
+
+.wow-btn-group .wow-btn:first-child {
+	border-right-width: 0;
+}
+
+.wow-label-short {
+	display: none;
+}
+
+/* Ecrãs muito estreitos (< 360): os dois botões do hero somam mais do que a largura útil e passam para duas linhas. */
+@media (max-width: 359.98px) {
+	.wow-hero__cta {
+		flex-wrap: wrap;
+	}
+
+	.wow-hero__cta.wow-btn-group .wow-btn,
+	.wow-hero__cta.wow-btn-group .wow-btn:first-child {
+		flex: 1 1 100%;
+	}
+
+	.wow-hero__cta.wow-btn-group .wow-btn:first-child {
+		border-right-width: 1px;
+		border-bottom-width: 0;
+	}
+}
+
+/* ---------- Menu (core/navigation) ---------- */
+.wow-nav a {
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 500;
+	line-height: var(--wow-line-height-I);
+	text-decoration: none;
+}
+
+.wow-nav--inline .wp-block-navigation__container {
+	gap: var(--wp--preset--spacing--24);
+}
+
+.wp-block-navigation.wow-nav--inline {
+	display: none;
+}
+
+/* Botão "Menu" (tablet e mobile): texto + ícone, no estilo dos botões. */
+.wow-nav--overlay .wp-block-navigation__responsive-container-open {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--8);
+	padding: calc(var(--wp--preset--spacing--8) - 1px) calc(var(--wp--preset--spacing--16) - 1px);
+	border: 1px solid var(--wp--preset--color--primary-900);
+	border-radius: 0;
+	background: var(--wp--preset--color--primary-200-20);
+	color: var(--wp--preset--color--primary-900);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--notes);
+	font-weight: 400;
+	line-height: var(--wow-line-height-I);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wow-nav--overlay .wp-block-navigation__responsive-container-open:hover {
+	background: var(--wp--preset--color--primary-200);
+}
+
+.wow-nav--overlay .wp-block-navigation__responsive-container-open::before {
+	content: "Menu";
+}
+
+.wow-nav--overlay .wp-block-navigation__responsive-container-open::after {
+	--wow-icon: url("../icons/indicators-menu-burger.svg");
+}
+
+.wow-nav--overlay .wp-block-navigation__responsive-container-open svg {
+	display: none;
+}
+
+/* Menu aberto: provisório (o desenho do menu aberto ainda não existe). */
+.wow-nav--overlay .wp-block-navigation__responsive-container.is-menu-open {
+	padding: var(--wp--preset--spacing--32);
+}
+
+.wow-nav--overlay .wp-block-navigation__responsive-container.is-menu-open a {
+	font-size: var(--wp--preset--font-size--h-4);
+	line-height: var(--wow-line-height-F);
+}
+
+/* ---------- Hero: base estática ---------- */
+.wow-hero {
+	--wow-col: 42.656vw; /* início da coluna do menu e da frase (819 / 1920) */
+	--wow-hero-pad: 16px;
+	--wow-wordmark-size: 11.3496vw; /* 42,561 / 375 */
+	--wow-wordmark-lh: 1.5035; /* 64 / 42,561 */
+	--wow-hero-from: 71.1% 0% 0% 0%; /* recorte inicial da imagem: 208 de 719 */
+	--wow-hero-runway: 220svh;
+	--wow-marquee-duration: 20s; /* lento: cerca de 18 px/s */
+
+	position: relative;
+	color: var(--wp--preset--color--primary-900);
+}
+
+.wow-hero__stage {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+
+.wow-hero__top {
+	position: relative;
+	overflow: hidden; /* o wordmark sai da página em tablet e desktop, como no desenho */
+}
+
+.wow-wordmark {
+	overflow: hidden;
+	margin: 0;
+	padding-inline: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wow-wordmark-size);
+	font-weight: 500;
+	line-height: var(--wow-wordmark-lh);
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+/* Letreiro contínuo: 4 cópias da palavra; a animação desloca uma cópia (25%) e recomeça sem emenda. */
+.wow-wordmark__track {
+	display: flex;
+	width: max-content;
+	animation: wow-marquee var(--wow-marquee-duration) linear infinite;
+	will-change: transform;
+}
+
+.wow-wordmark__item {
+	flex: none;
+	margin-right: 0.3em;
+}
+
+@keyframes wow-marquee {
+	to {
+		transform: translateX(-25%);
+	}
+}
+
+/* Mobile: sem letreiro; a palavra aparece inteira, na largura máxima (343 de 375 no desenho). */
+@media (max-width: 1023.98px) {
+	.wow-hero {
+		--wow-wordmark-size: calc((100vw - 2 * var(--wow-hero-pad)) / 8.0545); /* largura da palavra = 8,0545 x o corpo */
+	}
+
+	.wow-wordmark {
+		padding-inline: var(--wow-hero-pad);
+	}
+
+	.wow-wordmark__track {
+		width: auto;
+		animation: none;
+		will-change: auto;
+	}
+
+	.wow-wordmark__item {
+		margin-right: 0;
+	}
+
+	.wow-wordmark__item:not(:first-child) {
+		display: none;
+	}
+}
+
+.wow-hero__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--8);
+	padding-inline: var(--wow-hero-pad);
+}
+
+.wow-hero__tagline {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--extra);
+	line-height: var(--wow-line-height-J);
+}
+
+.wow-hero .wow-nav--overlay .wp-block-navigation__responsive-container-open {
+	padding: 3px calc(var(--wp--preset--spacing--8) - 1px); /* mobile: 32 de altura */
+}
+
+.wow-hero__statement {
+	margin: var(--wp--preset--spacing--72) 0 0;
+	padding-inline: var(--wow-hero-pad);
+	font-size: var(--wp--preset--font-size--h-4);
+	font-weight: 400;
+	line-height: var(--wow-line-height-F);
+}
+
+.wow-hero__statement em {
+	font-style: italic;
+	font-weight: 500;
+}
+
+.wow-hero__cta {
+	display: flex; /* mobile: os dois botões ocupam a largura toda */
+	margin: var(--wp--preset--spacing--40) var(--wow-hero-pad) 0;
+	align-self: stretch;
+}
+
+.wow-hero__cta .wow-btn:first-child {
+	flex: 1;
+}
+
+.wow-hero__media {
+	position: relative;
+	height: 100svh;
+	margin-top: var(--wp--preset--spacing--40);
+	overflow: hidden;
+}
+
+/* Imagem ou vídeo da secção 2. Marcador de posição cor-de-rosa: substituir pela imagem ou vídeo real. */
+.wow-hero__image {
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--alerts-danger-200);
+}
+
+.wow-hero__card {
+	position: absolute;
+	right: var(--wow-hero-pad);
+	bottom: var(--wow-hero-pad);
+	left: var(--wow-hero-pad);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--16);
+	padding: var(--wp--preset--spacing--32);
+	background: var(--wp--preset--color--secondary-500);
+}
+
+.wow-hero__card-text {
+	margin: 0;
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--body-large);
+	font-weight: 500;
+	line-height: var(--wow-line-height-H);
+}
+
+/* A página nunca alarga na horizontal (clip, e não hidden, para não partir o position: sticky do hero). */
+html,
+body {
+	overflow-x: clip;
+}
+
+/* ---------- Cabeçalho slim ---------- */
+.wow-header {
+	--wow-col: 42.656vw; /* as ligações começam na mesma coluna do hero (819 / 1920) */
+
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 90;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary-900);
+	transition: transform 0.3s ease;
+}
+
+.wow-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--wp--preset--spacing--8);
+	padding: 0 var(--wp--preset--spacing--16) var(--wp--preset--spacing--8);
+}
+
+.wow-header__logo {
+	display: none;
+}
+
+.wow-header__logo img {
+	display: block;
+	width: auto;
+	height: 28px; /* contentor de 32 com 2 de padding em cima e em baixo */
+}
+
+.wow-header__wordmark {
+	flex: 0 0 100%;
+	padding: 0;
+	color: inherit;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wow-wordmark-size, calc((100vw - 2 * var(--wp--preset--spacing--16)) / 8.0545)); /* cabe sempre entre as margens: 343 de 375 no desenho */
+	font-weight: 500;
+	line-height: 1.5035;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wow-header__tagline {
+	flex: 1;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--extra);
+	line-height: var(--wow-line-height-J);
+}
+
+.wow-header__demo {
+	display: none;
+}
+
+.wow-header .wow-nav--overlay .wp-block-navigation__responsive-container-open {
+	padding: 3px calc(var(--wp--preset--spacing--8) - 1px); /* mobile: 32 de altura */
+}
+
+/* Com a sessão iniciada, a barra de administração do WordPress ocupa o topo: o cabeçalho desce a altura dela. */
+body.admin-bar .wow-header {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+/* Até 600px a barra deixa de ser fixa e sai com o scroll: o cabeçalho volta ao topo. */
+@media (max-width: 600px) {
+	body.admin-bar .wow-header {
+		top: 0;
+	}
+}
+
+html.js body.has-wow-hero .wow-header {
+	transform: translateY(-100%);
+}
+
+html.js body.has-wow-hero .wow-header.is-visible {
+	transform: none;
+}
+
+/* ---------- Animação (só com JS e sem "reduzir movimento") ---------- */
+html.js .wow-hero:not(.is-static) {
+	height: var(--wow-hero-runway);
+}
+
+html.js .wow-hero:not(.is-static) .wow-hero__stage {
+	position: sticky;
+	top: 0;
+	display: block;
+	height: 100svh;
+	overflow: hidden;
+}
+
+html.js .wow-hero:not(.is-static) .wow-hero__top,
+html.js .wow-hero:not(.is-static) .wow-hero__statement {
+	position: relative;
+	z-index: 1;
+}
+
+html.js .wow-hero:not(.is-static) .wow-hero__media {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	height: auto;
+	margin: 0;
+	clip-path: inset(var(--wow-hero-from));
+}
+
+/* Antes de entrar (hero.js, P-045): a imagem fica fechada; sem JavaScript ou com falha fica visível (.is-static). */
+html.js .wow-hero:not(.is-static) .wow-hero__image {
+	clip-path: inset(0% 0% 100% 0%);
+}
+
+html.js .wow-hero:not(.is-static) .wow-hero__cta {
+	position: relative;
+	z-index: 3;
+}
+
+html.js .wow-hero:not(.is-static) .wow-hero__card {
+	visibility: hidden;
+}
+
+/* Textos que entram ao carregar (fade-in-up com desfoque, em hero.js). */
+html.js .wow-hero:not(.is-static) .wow-hero__tagline,
+html.js .wow-hero:not(.is-static) .wow-hero__statement,
+html.js .wow-hero:not(.is-static) .wow-hero__cta .wow-btn {
+	visibility: hidden;
+}
+
+/* ---------- Tablet: 1024–1535 ---------- */
+@media (min-width: 1024px) {
+	.wow-hero {
+		--wow-hero-pad: 32px;
+		--wow-wordmark-size: 27.3438vw; /* 280 / 1024 */
+		--wow-wordmark-lh: 0.8286; /* 232 / 280 */
+		--wow-hero-from: 53.3% 0% 0% 0%; /* 568 de 1216 */
+		--wow-hero-runway: 240svh;
+		--wow-marquee-duration: 60s; /* cerca de 40 px/s */
+	}
+
+	.wow-wordmark {
+		padding-inline: 0;
+	}
+
+	.wow-hero__bar {
+		margin-top: var(--wp--preset--spacing--32);
+	}
+
+	.wow-hero__tagline,
+	.wow-header__tagline {
+		font-size: var(--wp--preset--font-size--body);
+		line-height: var(--wow-line-height-I);
+	}
+
+	.wow-hero .wow-nav--overlay .wp-block-navigation__responsive-container-open {
+		padding: calc(var(--wp--preset--spacing--8) - 1px) calc(var(--wp--preset--spacing--16) - 1px);
+	}
+
+	.wow-hero__statement {
+		margin-left: 49.9%;
+		padding-inline: 0; /* no desenho o texto vai até à borda */
+	}
+
+	.wow-hero__cta {
+		width: fit-content;
+		margin-left: 49.9%;
+		align-self: flex-start;
+	}
+
+	.wow-hero__cta .wow-btn:first-child {
+		flex: none;
+	}
+
+	.wow-label-long {
+		display: inline;
+	}
+
+	.wow-hero__card {
+		left: auto;
+		width: 481px;
+	}
+
+	.wow-hero__card-text {
+		font-size: var(--wp--preset--font-size--body-large);
+	}
+
+	.wow-header__inner {
+		align-items: stretch;
+		flex-wrap: nowrap;
+		gap: var(--wp--preset--spacing--32);
+		padding: 0 var(--wp--preset--spacing--32);
+	}
+
+	.wow-header__logo {
+		display: flex;
+		align-items: center;
+		flex: 1;
+		padding-block: 6px; /* 40 de altura = 4 (cabeçalho) + 2 (folga do contentor) + 28 (logótipo) + 2 + 4 */
+	}
+
+	.wow-header .wow-nav--inline,
+	.wow-header .wow-nav--overlay {
+		align-self: center;
+	}
+
+	.wow-header__wordmark,
+	.wow-header__tagline {
+		display: none;
+	}
+
+	/* "Ask for a Demo" é um bloco completo: ocupa a altura toda do cabeçalho e tem 32 de margem interior de cada lado. */
+	.wow-header__demo {
+		display: flex;
+		align-items: center;
+		align-self: stretch;
+		padding: 4px var(--wp--preset--spacing--32);
+	}
+
+	.wow-header .wow-nav--overlay .wp-block-navigation__responsive-container-open {
+		padding: calc(var(--wp--preset--spacing--8) - 1px) calc(var(--wp--preset--spacing--16) - 1px);
+	}
+}
+
+/*
+ * ---------- Tablet e mobile (< 1536): sem a cena de 100vh ----------
+ * A secção 2 tem só a altura da imagem/vídeo, 1920 x 1080 ajustada à largura (16:9). O hero fica em fluxo normal:
+ * a secção 1 seguida da imagem, que desliza com o scroll. O bloco B entra com atraso quando a imagem aparece
+ * inteira (hero.js). Estas regras repõem o estado em fluxo também quando há JavaScript.
+ * No tablet o bloco B fica por cima da imagem, no canto inferior direito. No mobile é mais alto do que a imagem
+ * (cerca de 242 px contra 211 px a 375 de largura) e por isso fica por baixo dela, em fluxo.
+ */
+@media (max-width: 1535.98px) {
+	.wow-hero__media {
+		overflow: visible;
+		height: auto;
+		margin-top: var(--wp--preset--spacing--72);
+	}
+
+	.wow-hero__image {
+		position: relative;
+		inset: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	html.js .wow-hero:not(.is-static) {
+		height: auto;
+	}
+
+	html.js .wow-hero:not(.is-static) .wow-hero__stage {
+		position: relative;
+		display: flex;
+		height: auto;
+		overflow: visible;
+	}
+
+	html.js .wow-hero:not(.is-static) .wow-hero__top,
+	html.js .wow-hero:not(.is-static) .wow-hero__statement,
+	html.js .wow-hero:not(.is-static) .wow-hero__cta {
+		z-index: auto;
+	}
+
+	html.js .wow-hero:not(.is-static) .wow-hero__media {
+		position: relative;
+		inset: auto;
+		z-index: auto;
+		height: auto;
+		margin-top: var(--wp--preset--spacing--72);
+		clip-path: none;
+	}
+}
+
+/*
+ * Tablet (1024–1535): as secções 1 e 2 juntas ocupam 100vh; a secção 2 (imagem) ocupa o que sobra da secção 1,
+ * mesmo que não fique em 16:9 (decisão P-027). Com 1216 de altura dá os 568 do Figma. Abaixo de 240 a imagem pára de encolher.
+ */
+@media (min-width: 1024px) and (max-width: 1535.98px) {
+	.wow-hero,
+	.wow-hero__stage {
+		min-height: 100vh;
+		min-height: 100svh;
+	}
+
+	.wow-hero__media {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-height: 240px;
+	}
+
+	.wow-hero__image {
+		flex: 1 1 auto;
+		aspect-ratio: auto;
+		min-height: 0;
+	}
+}
+
+/* ---------- Mobile: < 1024 (etiqueta curta no primeiro botão) ---------- */
+@media (max-width: 1023.98px) {
+	/* Mobile: o bloco B é uma faixa de largura total colada por baixo da imagem (375 x 240 no desenho). */
+	.wow-hero__card {
+		position: relative;
+		inset: auto;
+		width: auto;
+		margin: 0;
+	}
+
+	.wow-label-long {
+		display: none;
+	}
+
+	.wow-label-short {
+		display: inline;
+	}
+}
+
+/* ---------- Desktop: >= 1536 ---------- */
+@media (min-width: 1536px) {
+	.wow-hero {
+		--wow-wordmark-size: 15.8333vw; /* 304 / 1920 */
+		--wow-wordmark-lh: 0.8684; /* 264 / 304 */
+		--wow-hero-from: 68.6% 26.25% 0% 26.25%; /* 912 x 296 de 1920 x 944, centrada */
+		--wow-hero-runway: 260svh;
+		--wow-marquee-duration: 65s; /* cerca de 40 px/s */
+	}
+
+	.wow-hero__bar {
+		display: grid;
+		gap: 0; /* sem intervalo entre colunas: as ligações começam exatamente em var(--wow-col), como a frase */
+		grid-template-columns: calc(var(--wow-col) - var(--wow-hero-pad)) 1fr;
+	}
+
+	.wp-block-navigation.wow-nav--inline {
+		display: flex;
+	}
+
+	.wp-block-navigation.wow-nav--overlay {
+		display: none;
+	}
+
+	.wow-hero__statement {
+		width: min(597px, calc(100vw - var(--wow-col) - var(--wow-hero-pad)));
+		margin-top: var(--wp--preset--spacing--64);
+		margin-left: var(--wow-col);
+		padding-right: 0;
+	}
+
+	.wow-hero__cta {
+		margin-left: auto;
+	}
+
+	.wow-hero__card {
+		width: 597px;
+	}
+
+	.wow-header__logo {
+		flex: none;
+		width: calc(var(--wow-col) - 64px); /* 32 de margem + 32 de espaço: as ligações ficam em 819 */
+	}
+
+	.wow-header .wow-nav--inline {
+		flex: 1;
+	}
+
+	/* O bloco "Ask for a Demo" encosta ao lado direito: a margem de 32 é a dele. */
+	.wow-header__inner {
+		padding-right: 0;
+	}
+
+	html.js .wow-hero:not(.is-static) .wow-hero__cta {
+		position: absolute;
+		right: var(--wow-hero-pad);
+		bottom: 0;
+		margin: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wow-header {
+		transition: none;
+	}
+
+	.wow-wordmark__track {
+		animation: none;
+	}
+
+	.wow-btn,
+	.wow-nav--overlay .wp-block-navigation__responsive-container-open {
+		transition: none;
+	}
+
+	.wow-nav .wp-block-navigation-item__label::before,
+	.wow-nav .wp-block-navigation-item__label::after,
+	.wow-btn--text .wow-btn__label::before,
+	.wow-btn--text .wow-btn__label::after {
+		transition: none !important;
+	}
+}

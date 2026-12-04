@@ -1,0 +1,92 @@
+/*
+ * Secção 4 (hospitality-description). Figma: frame "hospitality-description" na homepage desktop (40031130:4365),
+ * tablet (40031134:6326) e mobile (40031134:6781). Alturas 576 / 664 / 760: 160 em cima + título + 40 + texto + 80 em baixo.
+ */
+.wow-description {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--40);
+	box-sizing: border-box;
+	padding: 160px var(--wp--preset--spacing--16) 80px;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary-900);
+}
+
+/* Mobile: o título usa o tamanho h1 (40/64); no tablet e desktop o "super" (80/104 e 88/112). */
+.wow-description__title {
+	width: 100%;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 500;
+	line-height: var(--wow-line-height-C);
+	letter-spacing: 0;
+	text-align: center;
+	color: inherit;
+}
+
+.wow-description__text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--32);
+	width: 100%;
+}
+
+.wow-description__p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+	text-align: left;
+}
+
+@media (min-width: 1024px) {
+	.wow-description {
+		padding-inline: var(--wp--preset--spacing--32);
+	}
+
+	.wow-description__title {
+		font-size: var(--wp--preset--font-size--super);
+		line-height: var(--wow-line-height-A);
+	}
+
+	/* Tablet: duas colunas iguais na largura toda (464 + 32 + 464). */
+	.wow-description__text {
+		flex-direction: row;
+		gap: var(--wp--preset--spacing--32);
+	}
+
+	.wow-description__p {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+}
+
+/* Desktop: duas colunas de 541 e 501 com 182 de espaço, centradas (1224 no total). */
+@media (min-width: 1536px) {
+	.wow-description__text {
+		justify-content: center;
+		gap: 182px;
+		width: auto;
+	}
+
+	.wow-description__p {
+		flex: none;
+	}
+
+	.wow-description__p:first-child {
+		width: 541px;
+	}
+
+	.wow-description__p:last-child {
+		width: 501px;
+	}
+}
+
+/* Antes de entrar (blur reveal, reveal.js): escondido; sem JavaScript ou com falha fica sempre visível. */
+html.js:not(.wow-no-reveal) .wow-reveal {
+	visibility: hidden;
+}
