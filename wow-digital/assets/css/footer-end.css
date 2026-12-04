@@ -1,0 +1,204 @@
+/*
+ * Secção 12 (footer-end). Figma: frame "footer-end" na homepage desktop (40031130:4616, 1920 x 672), tablet (40031134:6575, 1024 x 624) e mobile (40031134:7028, 375 x 320).
+ * Fundo primary/900. "WOW DIGITAL" em Zalando Sans Expanded Medium, primary/100; o resto em branco.
+ *
+ * Mobile: título 72/96 (tokens), padding só dos lados, frase 16/24, ligações 14/24 e direitos 12/16 Medium, cada par de lado a lado.
+ * Tablet e desktop até 1919: título 200/176, frase 24/40, ligações e direitos numa linha (16/24).
+ * Desktop (>= 1920): título 304/264 (bloco de 1430) e coluna de 440 à direita com frase 32/48 e ligações em coluna alinhadas à direita.
+ */
+.wow-footer-end {
+	box-sizing: border-box;
+	padding: 0 var(--wp--preset--spacing--16);
+	overflow: hidden;
+	background: var(--wp--preset--color--primary-900);
+	color: var(--wp--preset--color--white);
+}
+
+.wow-footer-end__inner {
+	display: flex;
+	flex-direction: column;
+}
+
+.wow-footer-end__title {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	/* Escala com a largura: 72/96 aos 375, 200/176 aos 1024 (tablet), 304/264 aos 1920 (interpolação linear entre os três frames do Figma). */
+	font-size: clamp(72px, calc(19.723vw - 1.96px), 200px);
+	font-weight: 500;
+	line-height: clamp(96px, calc(12.327vw + 49.78px), 176px);
+	letter-spacing: 0;
+	color: var(--wp--preset--color--primary-100);
+}
+
+.wow-footer-end__line {
+	display: block;
+}
+
+.wow-footer-end__line + .wow-footer-end__line {
+	margin-top: -16px;
+}
+
+.wow-footer-end__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	padding-bottom: var(--wp--preset--spacing--16);
+	font-family: var(--wp--preset--font-family--primary);
+	letter-spacing: 0;
+}
+
+.wow-footer-end__tagline {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 400;
+	line-height: var(--wow-line-height-G);
+}
+
+.wow-footer-end__links,
+.wow-footer-end__rights {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.wow-footer-end__links {
+	font-size: var(--wp--preset--font-size--notes);
+	font-weight: 400;
+	line-height: var(--wow-line-height-I);
+}
+
+.wow-footer-end__rights {
+	font-size: var(--wp--preset--font-size--micro); /* Figma: micro 10/16 Regular, greyscale/600 */
+	font-weight: 400;
+	line-height: var(--wow-line-height-J);
+	color: var(--wp--preset--color--greyscale-600);
+}
+
+.wow-footer-end .wow-footer__link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wow-footer-end .wow-footer__link .wow-btn__label {
+	position: relative;
+}
+
+.wow-footer-end .wow-footer__link:focus-visible {
+	outline: 2px solid var(--wp--preset--color--white);
+	outline-offset: 2px;
+}
+
+/* Antes de entrarem (assets/js/footer-end.js): escondidos; sem JavaScript ou sem animação ficam visíveis. */
+html.js:not(.wow-no-reveal) .wow-footer-end__line,
+html.js:not(.wow-no-reveal) .wow-footer-end__item {
+	visibility: hidden;
+}
+
+/* ---------- Tablet: 1024+ ---------- */
+@media (min-width: 1024px) {
+	.wow-footer-end {
+		padding: 160px var(--wp--preset--spacing--32) 0;
+	}
+
+	.wow-footer-end__inner {
+		gap: 40px;
+	}
+
+	.wow-footer-end__title {
+		font-size: clamp(200px, calc(11.6071vw + 81.14px), 304px);
+		line-height: clamp(176px, calc(9.8214vw + 75.43px), 264px);
+	}
+
+	.wow-footer-end__aside {
+		gap: 8px;
+	}
+
+	.wow-footer-end__tagline {
+		font-size: 24px; /* Figma: h4 24/40 no tablet */
+		line-height: 40px;
+	}
+
+	.wow-footer-end__legal {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.wow-footer-end__links {
+		justify-content: flex-start;
+		gap: 16px;
+		font-size: var(--wp--preset--font-size--body);
+		line-height: var(--wow-line-height-I);
+	}
+
+	.wow-footer-end__rights {
+		display: block; /* uma só linha de texto: "All rights reserved © 2026" */
+	}
+}
+
+/* ---------- Desktop largo: 1920+ (título de 1430 e coluna de 440) ---------- */
+@media (min-width: 1920px) {
+	.wow-footer-end__inner {
+		flex-direction: row;
+		gap: 0;
+	}
+
+	.wow-footer-end__title {
+		flex: 0 0 1430px;
+		margin-right: -14px;
+		font-size: 304px;
+		line-height: 264px;
+	}
+
+	.wow-footer-end__aside {
+		flex: 0 0 440px;
+		align-items: flex-end;
+		gap: 24px;
+		box-sizing: border-box;
+	}
+
+	.wow-footer-end__tagline {
+		flex: 1 0 0;
+		width: 100%;
+		font-size: var(--wp--preset--font-size--h-4);
+		line-height: var(--wow-line-height-F);
+	}
+
+	.wow-footer-end__legal {
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 16px;
+		width: 160px;
+	}
+
+	.wow-footer-end__links {
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0;
+	}
+
+	.wow-footer-end__rights {
+		text-align: right;
+	}
+}
+
+/*
+ * TESTE (P-067): os três últimos blocos (people, footer-menu, footer-end) ficam dentro de .wow-fade-end, que tem um só gradiente
+ * contínuo de primary/900 (início do people) para greyscale/900 (fim do footer-end). As secções ficam transparentes.
+ * Para desfazer: tirar o grupo .wow-fade-end do front-page.html (ou apagar este bloco).
+ */
+.wow-fade-end {
+	background: linear-gradient(180deg, var(--wp--preset--color--primary-900) 0%, var(--wp--preset--color--greyscale-900) 100%);
+}
+
+.wow-fade-end .wow-people,
+.wow-fade-end .wow-footer-menu,
+.wow-fade-end .wow-footer-end {
+	background: transparent;
+}

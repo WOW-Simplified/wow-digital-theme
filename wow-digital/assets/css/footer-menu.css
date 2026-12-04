@@ -1,0 +1,209 @@
+/*
+ * Secção 11 (footer-menu). Figma: frame "footer-menu" na homepage desktop (40031130:4573), tablet (40031134:6531) e mobile (40031134:6984).
+ * Alturas 472 / 624 (Figma: 627, com um intervalo de 59 que passou a 56) / 1136. Fundo primary/900, tudo em branco.
+ * Tipografia (Zalando Sans Expanded): etiquetas 16/24 Regular, ligações 16/24 Medium, botões 14/24 Regular (o botão do hero na versão clara).
+ *
+ * Mobile: uma coluna (logótipo, três grupos, botões empilhados). Tablet e desktop até 1919: logótipo à esquerda (216), três colunas
+ * com a etiqueta por cima da lista, botões por baixo. Desktop (>= 1920): uma linha (logótipo, botões, três grupos de 343 com a etiqueta ao lado da lista).
+ */
+.wow-footer-menu {
+	box-sizing: border-box;
+	padding: 160px var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--primary-900);
+	color: var(--wp--preset--color--white);
+}
+
+.wow-footer-menu__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+}
+
+.wow-footer-menu__logo {
+	display: block;
+	width: 185px;
+	height: 64px;
+}
+
+.wow-footer-menu__logo img {
+	display: block;
+	width: 185px;
+	height: 64px;
+}
+
+/* ---------- Botões (versão clara do botão do hero) ---------- */
+.wow-btn--on-dark {
+	border-color: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--white);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.wow-btn--on-dark:hover,
+.wow-btn--on-dark:focus-visible {
+	background: var(--wp--preset--color--primary-700); /* provisório: o Figma não desenha o hover deste botão */
+}
+
+.wow-btn--on-dark:focus-visible {
+	outline-color: var(--wp--preset--color--white);
+}
+
+/* Mobile: botões empilhados, a toda a largura, de 40 cada (Figma: cada um com o seu contorno de 1 px). */
+.wow-footer-menu__cta {
+	display: flex;
+	flex-direction: column;
+	order: 2; /* mobile: os botões vêm depois dos grupos */
+}
+
+.wow-footer-menu__cta .wow-btn:first-child {
+	border-right-width: 1px;
+}
+
+/* ---------- Grupos: Navigation, Office, Social ---------- */
+.wow-footer-menu__cols {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--32);
+}
+
+.wow-footer-menu__group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--32);
+}
+
+.wow-footer-menu__label,
+.wow-footer-menu__text,
+.wow-footer__link {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--body);
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-footer-menu__label {
+	font-weight: 400;
+}
+
+.wow-footer-menu__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--8);
+	margin: 0;
+	padding: 0;
+	font-style: normal;
+	list-style: none;
+}
+
+.wow-footer-menu__text,
+.wow-footer__link {
+	font-weight: 500;
+	white-space: nowrap; /* no Figma as linhas da morada passam da largura da coluna (181 em 155,5) */
+}
+
+.wow-footer__link {
+	display: block;
+	text-decoration: none;
+}
+
+.wow-footer__link .wow-btn__label {
+	position: relative;
+}
+
+.wow-footer__link:focus-visible {
+	outline: 2px solid var(--wp--preset--color--white);
+	outline-offset: 2px;
+}
+
+/* Antes de entrarem (assets/js/footer-menu.js): escondidos; sem JavaScript ou sem animação ficam visíveis. */
+html.js:not(.wow-no-reveal) .wow-footer-menu__logo,
+html.js:not(.wow-no-reveal) .wow-footer-menu__cta,
+html.js:not(.wow-no-reveal) .wow-footer-menu__item {
+	visibility: hidden;
+}
+
+/* ---------- Tablet: 1024+ (logótipo de 216 + três colunas de 216; botões por baixo, alinhados com as colunas) ---------- */
+@media (min-width: 1024px) {
+	.wow-footer-menu {
+		padding: 160px var(--wp--preset--spacing--32);
+	}
+
+	.wow-footer-menu__inner {
+		display: grid;
+		grid-template-columns: 216px minmax(0, 1fr);
+		column-gap: var(--wp--preset--spacing--32);
+		row-gap: 56px; /* Figma: 59; aproximado ao múltiplo de 8 */
+	}
+
+	.wow-footer-menu__logo {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.wow-footer-menu__cols {
+		display: grid;
+		grid-column: 2;
+		grid-row: 1;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: var(--wp--preset--spacing--32);
+		align-items: start;
+	}
+
+	.wow-footer-menu__cta {
+		grid-column: 2;
+		grid-row: 2;
+		flex-direction: row;
+		justify-self: start;
+	}
+
+	.wow-footer-menu__cta .wow-btn:first-child {
+		border-right-width: 0;
+	}
+}
+
+/* ---------- Desktop largo: 1920+ (uma linha: logótipo, botões e três grupos de 343 com a etiqueta ao lado da lista) ---------- */
+@media (min-width: 1920px) {
+	.wow-footer-menu__inner {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 80px;
+	}
+
+	.wow-footer-menu__logo {
+		flex: none;
+	}
+
+	.wow-footer-menu__cta {
+		flex: none;
+		order: 0;
+	}
+
+	.wow-footer-menu__cols {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: row;
+		gap: 72px;
+		min-width: 0;
+	}
+
+	.wow-footer-menu__group {
+		flex: 0 1 343px; /* 343 como no Figma; só encolhe se faltar largura */
+		flex-direction: row;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--32);
+		min-width: 0;
+	}
+
+	/* Etiquetas todas com 125 (a largura de "Navigation"): o espaço até à lista é igual nos três grupos (P-063). */
+	.wow-footer-menu__group > .wow-footer-menu__label {
+		flex: 0 0 125px;
+	}
+
+	.wow-footer-menu__group > .wow-footer-menu__list {
+		flex: 1 1 0;
+		min-width: 0; /* as linhas passam da coluna, como no Figma (181 em 155,5) */
+	}
+}

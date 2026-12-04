@@ -101,7 +101,7 @@
 		link.addEventListener( 'blur', leave );
 	}
 
-	document.querySelectorAll( '.wow-nav a.wp-block-navigation-item__content, .wow-btn--text:not(.wow-btn--block)' ).forEach( setup );
+	document.querySelectorAll( '.wow-nav a.wp-block-navigation-item__content, .wow-btn--text:not(.wow-btn--block), .wow-footer__link' ).forEach( setup );
 
 	// Desliga as linhas de recurso em CSS (só valem sem este script).
 	document.documentElement.classList.add( 'wow-underline-js' );

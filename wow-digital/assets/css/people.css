@@ -1,0 +1,208 @@
+/*
+ * Secção 10 (people). Figma: frame "people" na homepage desktop (40031130:4533), tablet (40031134:6491) e mobile (40031134:6944).
+ * Alturas 1856 / 1904 / 2072: padding e intervalos de 160 (desktop e tablet) ou 80 (mobile) à volta de faixa de imagens (248),
+ * texto, faixa de imagens (248) e "A way of working…". Imagens: marcadores alerts-danger/200 de 440 x 248, sem raio, até haver fotografias;
+ * as faixas passam dos lados do ecrã (a secção corta o excesso: overflow-x clip, sem scroll horizontal).
+ * Tipografia: título e subtítulo h-3 com a entrelinha E (40/64, 32/56, 24/40); texto 16/24; número subtitle / G; passo 16/24.
+ */
+.wow-people {
+	--wow-people-gap: 80px; /* intervalo entre blocos e padding de cima e de baixo */
+	--wow-people-img-gap: 16px; /* intervalo entre as imagens de uma faixa */
+	display: flex;
+	flex-direction: column;
+	gap: var(--wow-people-gap);
+	box-sizing: border-box;
+	padding: var(--wow-people-gap) 0;
+	overflow-x: clip; /* as faixas passam dos lados do ecrã; clip não cria scroll nem corta na vertical */
+	background: var(--wp--preset--color--primary-900);
+	color: var(--wp--preset--color--white);
+}
+
+/* ---------- Faixas de imagens (440 x 248, centradas; o excesso sai pelos lados) ---------- */
+.wow-people__strip {
+	height: 248px;
+}
+
+.wow-people__track {
+	display: flex;
+	align-items: center;
+	justify-content: center; /* o grupo fica centrado e o excesso sai por igual dos dois lados */
+	gap: var(--wow-people-img-gap);
+	height: 100%;
+}
+
+.wow-people__img {
+	display: block;
+	flex: none;
+	width: 440px;
+	height: 248px;
+	background: var(--wp--preset--color--alerts-danger-200);
+	will-change: transform;
+}
+
+/* ---------- Título e texto (mobile: em coluna, 343) ---------- */
+.wow-people__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--32);
+	box-sizing: border-box;
+	padding: 0 var(--wp--preset--spacing--16);
+}
+
+.wow-people__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 500;
+	line-height: var(--wow-line-height-E);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-people__lead {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--secondary);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 300;
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+/* ---------- "A way of working…" e os quatro passos (mobile: uma coluna de 311) ---------- */
+.wow-people__method {
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1606px; /* 1542 + 2 x 32 */
+	margin-inline: auto;
+	padding: 0 var(--wp--preset--spacing--32);
+}
+
+.wow-people__subtitle {
+	margin: 0;
+	min-height: 64px;
+	text-align: center; /* pedido: centrado (no Figma está à esquerda) */
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 500;
+	line-height: var(--wow-line-height-E);
+	letter-spacing: 0;
+	color: inherit;
+}
+
+.wow-people__steps {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--wp--preset--spacing--8);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wow-people__step {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--16);
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--16);
+	background: var(--wp--preset--color--primary-100);
+	color: var(--wp--preset--color--primary-900);
+}
+
+.wow-people__num {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--primary-500);
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--subtitle);
+	font-weight: 500;
+	line-height: var(--wow-line-height-G);
+}
+
+.wow-people__step-text {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.wow-people__step-title,
+.wow-people__step-desc {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--body);
+	line-height: var(--wow-line-height-I);
+	letter-spacing: 0;
+}
+
+.wow-people__step-title {
+	font-weight: 700;
+}
+
+.wow-people__step-desc {
+	font-weight: 300;
+}
+
+/* Antes de entrarem (ver assets/js/people.js): escondidos; sem JavaScript ou sem animação ficam visíveis. */
+html.js:not(.wow-no-reveal) .wow-people__img,
+html.js:not(.wow-no-reveal) .wow-people__step {
+	visibility: hidden;
+}
+
+/* ---------- Tablet: 1024+ (padding e intervalos de 160; título e texto lado a lado; passos em 2 colunas) ---------- */
+@media (min-width: 1024px) {
+	.wow-people {
+		--wow-people-gap: 160px;
+		--wow-people-img-gap: 168px;
+	}
+
+	.wow-people__intro {
+		flex-direction: row;
+		align-items: center;
+		padding: 0 var(--wp--preset--spacing--32);
+	}
+
+	.wow-people__title {
+		flex: 0 0 552px;
+	}
+
+	.wow-people__lead {
+		flex: 1 1 0;
+	}
+
+	.wow-people__steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--32);
+	}
+
+	.wow-people__step {
+		padding: var(--wp--preset--spacing--32);
+	}
+}
+
+/* ---------- Desktop: 1536+ (título de 679 e texto de 440, centrados a 107 um do outro; faixas com 347 entre imagens) ---------- */
+@media (min-width: 1536px) {
+	.wow-people {
+		--wow-people-img-gap: 347px;
+	}
+
+	.wow-people__intro {
+		gap: 107px;
+		justify-content: center;
+		padding: 0;
+	}
+
+	.wow-people__title {
+		flex: 0 0 679px;
+	}
+
+	.wow-people__lead {
+		flex: 0 0 440px;
+	}
+}

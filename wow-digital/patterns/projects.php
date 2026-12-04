@@ -6,7 +6,7 @@
  * Description: "Experience, reflected in our work" e os cinco projetos. No desktop é uma cena presa ao scroll: o quadrado cresce até ao ecrã inteiro e cada projeto entra de lado por cima do anterior (inspiração: verostudio.com); cada projeto tem o seu botão VIEW PROJECT. Em tablet e mobile é um carrossel. Movimento em assets/js/projects.js.
  */
 $wow_projects = array(
-	array( 'Four <br class="wow-projects__br">Seasons <br class="wow-projects__br">Fairways', 'Website, Booking System', '01/05', 'Tailored resort website and members area designed to evolve.', 'https://www.youtube.com/watch?v=N-xuqy6x1Bw' ),
+	array( 'Four <br class="wow-projects__br">Seasons <br class="wow-projects__br">Fairways', 'Website &amp; Booking System', '01/05', 'Tailored resort website and members area designed to evolve.', 'https://www.youtube.com/watch?v=N-xuqy6x1Bw' ),
 	array( 'VDL Car Hire', 'Booking &amp; Feedback System', '02/05', 'Fully integrated website with live availability and pricing, an advanced backoffice system.', 'https://www.youtube.com/watch?v=6jGPe_WmUtg' ),
 	array( 'Encosta do Lago', 'Website &amp; Booking System', '03/05', 'The design was fully refreshed to reflect the resort’s premium positioning.', 'https://www.youtube.com/watch?v=itNc_tGp6Eo' ),
 	array( 'Training house', 'Website Training Center', '04/05', 'Fully customized e-commerce platform tailored for selling courses online.', 'https://www.youtube.com/watch?v=6Ue3DNlDcEA' ),

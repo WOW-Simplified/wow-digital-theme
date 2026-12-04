@@ -179,6 +179,9 @@ add_action(
 		wp_enqueue_style( 'wow-digital-solution', $uri . '/css/solution.css', array( 'wow-digital-hero', 'wow-digital-blocks' ), $version( '/css/solution.css' ) );
 		wp_enqueue_style( 'wow-digital-booking', $uri . '/css/booking.css', array( 'wow-digital-hero', 'wow-digital-blocks' ), $version( '/css/booking.css' ) );
 		wp_enqueue_style( 'wow-digital-projects', $uri . '/css/projects.css', array( 'wow-digital-hero' ), $version( '/css/projects.css' ) );
+		wp_enqueue_style( 'wow-digital-people', $uri . '/css/people.css', array( 'wow-digital-hero' ), $version( '/css/people.css' ) );
+		wp_enqueue_style( 'wow-digital-footer-menu', $uri . '/css/footer-menu.css', array( 'wow-digital-hero' ), $version( '/css/footer-menu.css' ) );
+		wp_enqueue_style( 'wow-digital-footer-end', $uri . '/css/footer-end.css', array( 'wow-digital-hero' ), $version( '/css/footer-end.css' ) );
 
 		// Scroll e animações (GSAP + ScrollTrigger + Lenis); ver assets/vendor/README.md e a decisão P-003.
 		wp_enqueue_script( 'gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', $defer );
@@ -232,6 +235,27 @@ add_action(
 			$defer
 		);
 		wp_enqueue_script(
+			'wow-digital-footer-menu',
+			$uri . '/js/footer-menu.js',
+			array( 'gsap' ),
+			$version( '/js/footer-menu.js' ),
+			$defer
+		);
+		wp_enqueue_script(
+			'wow-digital-footer-end',
+			$uri . '/js/footer-end.js',
+			array( 'gsap' ),
+			$version( '/js/footer-end.js' ),
+			$defer
+		);
+		wp_enqueue_script(
+			'wow-digital-people',
+			$uri . '/js/people.js',
+			array( 'gsap', 'gsap-scrolltrigger' ),
+			$version( '/js/people.js' ),
+			$defer
+		);
+		wp_enqueue_script(
 			'wow-digital-booking',
 			$uri . '/js/booking.js',
 			array( 'gsap' ),
@@ -274,5 +298,8 @@ add_action(
 		add_editor_style( 'assets/css/solution.css' );
 		add_editor_style( 'assets/css/booking.css' );
 		add_editor_style( 'assets/css/projects.css' );
+		add_editor_style( 'assets/css/people.css' );
+		add_editor_style( 'assets/css/footer-menu.css' );
+		add_editor_style( 'assets/css/footer-end.css' );
 	}
 );
