@@ -1,13 +1,13 @@
 /*
  * Secção 7 (booking-system). Figma: frame "booking-system" na homepage desktop (40031130:4497), tablet (40031134:6326) e mobile (40031134:6781).
- * Alturas 1280 / 1480 / 1440: 160 + título + 80 + conteúdo + 160. Tamanho do título: h-3 com a entrelinha E (40/64, 32/56, 24/40).
+ * Alturas 1280 / 1352 / 1296 (desktop / tablet / mobile): 160 + título + 80 + conteúdo + padding-bottom (160 / 32 / 16). Tamanho do título: h-3 com a entrelinha E (40/64, 32/56, 24/40).
  */
 .wow-booking {
 	display: flex;
 	flex-direction: column;
 	gap: 80px;
 	box-sizing: border-box;
-	padding: 160px var(--wp--preset--spacing--16);
+	padding: 160px var(--wp--preset--spacing--16) var(--wp--preset--spacing--16); /* Figma: padding-bottom 16 no mobile, 32 no tablet, 160 no desktop (P-070) */
 	background: var(--wp--preset--color--white);
 	color: var(--wp--preset--color--primary-900);
 }
@@ -71,6 +71,7 @@
 @media (min-width: 1024px) {
 	.wow-booking {
 		padding-inline: var(--wp--preset--spacing--32);
+		padding-bottom: var(--wp--preset--spacing--32);
 	}
 
 	.wow-booking__title {
@@ -99,6 +100,10 @@
 
 /* ---------- Desktop: >= 1536 (texto à esquerda com os botões no fim, imagem de 755 à direita) ---------- */
 @media (min-width: 1536px) {
+	.wow-booking {
+		padding-bottom: 160px;
+	}
+
 	.wow-booking__title {
 		--wow-booking-indent: 315px;
 	}
