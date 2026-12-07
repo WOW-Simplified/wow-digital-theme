@@ -1,0 +1,74 @@
+/*
+ * BETA: escala do desenho acima de 1920 x 1080 (desktop grande).
+ *
+ * Em vez de esticar o site, o <html> ganha `zoom` (--wow-zoom = min(largura / 1920, altura / 1080)): tudo cresce em proporção
+ * e o desenho continua a ser o de 1920. Está LIGADA por defeito: o script do head (functions.php) põe a classe `wow-scale` quando
+ * o ecrã passa de 1920 x 1080. ?scale=off desliga (fica na sessão), ?scale=on volta a ligar. Sem a classe, este ficheiro não faz
+ * nada e o site é igual ao de antes.
+ *
+ * Problema do zoom: as unidades vw / vh / svh também são multiplicadas pelo zoom. Por isso cada regra do tema que usa essas unidades
+ * é repetida aqui dividida pelo zoom (--wow-vw = 1vw / zoom, --wow-svh = 1svh / zoom). Se aparecer uma regra nova com vw / vh / svh,
+ * tem de ser acrescentada a esta lista.
+ */
+html.wow-scale {
+	zoom: var(--wow-zoom, 1);
+	--wow-vw: calc(1vw / var(--wow-zoom, 1));
+	--wow-vh: calc(1vh / var(--wow-zoom, 1));
+	--wow-svh: calc(1svh / var(--wow-zoom, 1));
+}
+
+/* ---------- Hero (hero.css) ---------- */
+html.wow-scale .wow-hero {
+	--wow-col: calc(42.656 * var(--wow-vw));
+	--wow-wordmark-size: calc(15.8333 * var(--wow-vw));
+	--wow-hero-runway: calc(260 * var(--wow-svh));
+}
+
+html.wow-scale .wow-header {
+	--wow-col: calc(42.656 * var(--wow-vw));
+}
+
+html.wow-scale .wow-hero__media {
+	height: calc(100 * var(--wow-svh));
+}
+
+html.js.wow-scale .wow-hero:not(.is-static) .wow-hero__stage {
+	height: calc(100 * var(--wow-svh));
+}
+
+html.wow-scale .wow-hero__statement {
+	width: min(597px, calc(100 * var(--wow-vw) - var(--wow-col) - var(--wow-hero-pad)));
+}
+
+/* ---------- Projetos (projects.css) ---------- */
+html.wow-scale .wow-projects__media {
+	height: calc(100 * var(--wow-svh));
+}
+
+html.js.wow-scale .wow-projects:not(.is-static) {
+	height: calc(600 * var(--wow-svh));
+}
+
+html.js.wow-scale .wow-projects:not(.is-static) .wow-projects__stage {
+	height: calc(100 * var(--wow-svh));
+}
+
+/* ---------- Solução (solution.css) ---------- */
+html.wow-scale .wow-solution__fixed {
+	height: calc(100 * var(--wow-svh));
+}
+
+html.wow-scale .wow-solution__text {
+	height: calc(100 * var(--wow-svh) - 160px);
+}
+
+/* ---------- Loading page (preloader.css) ---------- */
+html.wow-scale .wow-preloader__big {
+	height: calc(90.7 * var(--wow-vh));
+}
+
+html.wow-scale .wow-preloader__text {
+	left: calc(9.84 * var(--wow-vw));
+	top: calc(47.03 * var(--wow-vh));
+	font-size: max(16px, calc(1.678 * var(--wow-vw)));
+}

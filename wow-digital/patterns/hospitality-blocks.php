@@ -5,12 +5,14 @@
  * Categories: wow-digital
  * Description: Quatro colunas (Search, Discovery, Experience, Booking) com imagem. No desktop, ao passar o rato numa coluna a imagem passa a fundo da secção, os cartões ficam em contorno e o cartão ativo mostra o texto. Em tablet e mobile é um carrossel com "+". Movimento em assets/js/blocks.js.
  */
-$wow_img   = esc_url( get_theme_file_uri( 'assets/images/blocks-experience.jpg' ) );
+$wow_img = static function ( $name ) {
+	return esc_url( get_theme_file_uri( 'assets/images/' . $name ) );
+};
 $wow_cards = array(
-	array( '01', 'SEARCH', 'Every journey starts with a search. The first step in reaching future guests.', '' ),
-	array( '02', 'DISCOVERY', "Spark interest and reveal each hotel's unique identity.", '' ),
-	array( '03', 'EXPERIENCE', 'Turn every digital interaction into an intuitive, engaging experience.', $wow_img ),
-	array( '04', 'BOOKING', 'Simplify the booking journey and build confidence at every step.', '' ),
+	array( '01', 'SEARCH', 'Every journey starts with a search. The first step in reaching future guests.', $wow_img( 'blocks-search.jpg' ) ),
+	array( '02', 'DISCOVERY', "Spark interest and reveal each hotel's unique identity.", $wow_img( 'blocks-discovery.jpg' ) ),
+	array( '03', 'EXPERIENCE', 'Turn every digital interaction into an intuitive, engaging experience.', $wow_img( 'blocks-experience.webp' ) ),
+	array( '04', 'BOOKING', 'Simplify the booking journey and build confidence at every step.', $wow_img( 'blocks-booking.webp' ) ),
 );
 ob_start();
 ?>

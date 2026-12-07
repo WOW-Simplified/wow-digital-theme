@@ -158,6 +158,7 @@ html.js:not(.wow-no-reveal) .wow-footer-end__item {
 
 	.wow-footer-end__aside {
 		flex: 0 0 440px;
+		margin-left: auto; /* ecrãs mais largos que 1920: a coluna fica encostada à margem direita */
 		align-items: flex-end;
 		gap: 24px;
 		box-sizing: border-box;

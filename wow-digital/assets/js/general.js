@@ -3,7 +3,8 @@
  *
  * Dois blocos lado a lado. Ao passar o rato (ou ao focar a ligação "Know More") num bloco, ele alarga (de 928 para 1662 a 1920) e o outro
  * fica numa faixa de 194 px, cortado (o conteúdo não é espremido); o fundo do bloco aberto passa a secondary/300 e a imagem
- * ocupa o espaço novo. Ao sair, os dois voltam a metade. A largura vem de --p no CSS (-1 a 1), animada com GSAP.
+ * ocupa o espaço novo. Ao sair, os dois voltam a metade. Ao passar de um bloco aberto para o outro, o aberto fecha primeiro (0,4 s,
+ * a acelerar) e só depois o novo ganha fundo e abre (0,8 s), sem sobreposição e sem pausa no repouso. A largura vem de --p no CSS (-1 a 1), animada com GSAP.
  * Só em ecrãs de desktop (>= 1536) com rato. Em tablet e mobile os blocos estão empilhados, sem este movimento.
  */
 ( function () {
@@ -22,17 +23,49 @@
 
 	var reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	var DURATION = 0.8;
+	var CLOSE_DURATION = 0.4; // fecho completo do bloco aberto (proporcional ao que está aberto); a velocidade final iguala a de arranque da abertura
 	var EASE = 'power4.out'; // ~ cubic-bezier(.165, .84, .44, 1), igual ao resto do site
 
 	gsap.matchMedia().add( '(min-width: 1536px) and (hover: hover) and (pointer: fine)', function () {
+		var current = -1;
+		var timeline = null;
+
+		function stop() {
+			if ( timeline ) {
+				timeline.kill();
+				timeline = null;
+			}
+			gsap.killTweensOf( row );
+		}
+
+		// Passar de um bloco aberto para o outro: primeiro o aberto fecha até ao repouso, só depois o novo ganha fundo e abre.
 		function open( index ) {
-			blocks.forEach( function ( block, i ) {
-				block.classList.toggle( 'is-open', i === index );
+			if ( index === current ) {
+				return;
+			}
+			current = index;
+			stop();
+
+			var target = index === 0 ? 1 : -1;
+			var p = parseFloat( gsap.getProperty( row, '--p' ) ) || 0;
+			var needsClose = Math.abs( p ) > 0.001 && Math.sign( p ) !== Math.sign( target );
+
+			timeline = gsap.timeline();
+			if ( needsClose ) {
+				// power2.in acaba à velocidade máxima e o power4.out da abertura arranca à mesma: o movimento passa pelo repouso sem pausa.
+				timeline.to( row, { '--p': 0, duration: reduceMotion ? 0 : CLOSE_DURATION * Math.abs( p ), ease: 'power2.in' } );
+			}
+			timeline.add( function () {
+				blocks.forEach( function ( block, i ) {
+					block.classList.toggle( 'is-open', i === index );
+				} );
 			} );
-			gsap.to( row, { '--p': index === 0 ? 1 : -1, duration: reduceMotion ? 0 : DURATION, ease: EASE, overwrite: true } );
+			timeline.to( row, { '--p': target, duration: reduceMotion ? 0 : DURATION, ease: EASE } );
 		}
 
 		function close() {
+			current = -1;
+			stop();
 			blocks.forEach( function ( block ) {
 				block.classList.remove( 'is-open' );
 			} );
@@ -68,6 +101,8 @@
 				h.block.classList.remove( 'is-open' );
 			} );
 			row.removeEventListener( 'pointerleave', close );
+			stop();
+			current = -1;
 			gsap.set( row, { clearProps: '--p' } );
 		};
 	} );

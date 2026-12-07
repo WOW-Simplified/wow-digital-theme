@@ -400,6 +400,22 @@ html.wow-underline-js .wow-btn--text .wow-btn__label::after {
 	background: var(--wp--preset--color--alerts-danger-200);
 }
 
+/* Vídeo de simulação (assets/videos/hero-simulacao.webm, para ver como fica; trocar pelo vídeo real). Cobre a área como a imagem. */
+.wow-hero__video {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wow-hero__video {
+		display: none; /* sem movimento: fica só o fundo do marcador */
+	}
+}
+
 .wow-hero__card {
 	position: absolute;
 	right: var(--wow-hero-pad);

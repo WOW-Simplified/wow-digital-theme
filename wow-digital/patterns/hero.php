@@ -34,7 +34,9 @@
 
 <!-- wp:group {"className":"wow-hero__media"} -->
 <div class="wp-block-group wow-hero__media"><!-- wp:group {"className":"wow-hero__image"} -->
-<div class="wp-block-group wow-hero__image"></div>
+<div class="wp-block-group wow-hero__image"><!-- wp:html -->
+<video class="wow-hero__video" src="<?php echo esc_url( get_theme_file_uri( 'assets/videos/hero-simulacao.webm' ) ); ?>" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<!-- /wp:html --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"wow-hero__card"} -->

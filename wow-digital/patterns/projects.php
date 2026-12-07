@@ -6,11 +6,11 @@
  * Description: "Experience, reflected in our work" e os cinco projetos. No desktop é uma cena presa ao scroll: o quadrado cresce até ao ecrã inteiro e cada projeto entra de lado por cima do anterior (inspiração: verostudio.com); cada projeto tem o seu botão VIEW PROJECT. Em tablet e mobile é um carrossel. Movimento em assets/js/projects.js.
  */
 $wow_projects = array(
-	array( 'Four <br class="wow-projects__br">Seasons <br class="wow-projects__br">Fairways', 'Website &amp; Booking System', '01/05', 'Tailored resort website and members area designed to evolve.', 'https://www.youtube.com/watch?v=N-xuqy6x1Bw' ),
-	array( 'VDL Car Hire', 'Booking &amp; Feedback System', '02/05', 'Fully integrated website with live availability and pricing, an advanced backoffice system.', 'https://www.youtube.com/watch?v=6jGPe_WmUtg' ),
-	array( 'Encosta do Lago', 'Website &amp; Booking System', '03/05', 'The design was fully refreshed to reflect the resort’s premium positioning.', 'https://www.youtube.com/watch?v=itNc_tGp6Eo' ),
-	array( 'Training house', 'Website Training Center', '04/05', 'Fully customized e-commerce platform tailored for selling courses online.', 'https://www.youtube.com/watch?v=6Ue3DNlDcEA' ),
-	array( 'Icasia Studios', 'Brand Identity', '05/05', 'Full brand and digital launch, from creating the logo and stationery to designing products.', 'https://www.youtube.com/watch?v=W_FbkmfqFok' ),
+	array( 'Four <br class="wow-projects__br">Seasons <br class="wow-projects__br">Fairways', 'Website &amp; Booking System', '01/05', 'Tailored resort website and members area designed to evolve.', 'https://www.youtube.com/watch?v=N-xuqy6x1Bw', 'projects-four-seasons-fairways.jpg' ),
+	array( 'VDL Car Hire', 'Booking &amp; Feedback System', '02/05', 'Fully integrated website with live availability and pricing, an advanced backoffice system.', 'https://www.youtube.com/watch?v=6jGPe_WmUtg', 'projects-vdl-car-hire.jpg' ),
+	array( 'Encosta do Lago', 'Website &amp; Booking System', '03/05', 'The design was fully refreshed to reflect the resort’s premium positioning.', 'https://www.youtube.com/watch?v=itNc_tGp6Eo', 'projects-encosta-do-lago.jpg' ),
+	array( 'Training house', 'Website Training Center', '04/05', 'Fully customized e-commerce platform tailored for selling courses online.', 'https://www.youtube.com/watch?v=6Ue3DNlDcEA', 'projects-training-house.jpg' ),
+	array( 'Icasia Studios', 'Brand Identity', '05/05', 'Full brand and digital launch, from creating the logo and stationery to designing products.', 'https://www.youtube.com/watch?v=W_FbkmfqFok', 'projects-icasia-studios.jpg' ),
 );
 ob_start();
 ?>
@@ -22,7 +22,7 @@ ob_start();
 	<div class="wow-projects__media">
 		<div class="wow-projects__track">
 <?php foreach ( $wow_projects as $i => $p ) : ?>
-			<article class="wow-projects__panel<?php echo 0 === $i % 2 ? '' : ' is-alt'; ?>" data-index="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $p[2] ); ?>">
+			<article class="wow-projects__panel<?php echo 0 === $i % 2 ? '' : ' is-alt'; ?><?php echo $p[5] ? ' has-image' : ''; ?>" data-index="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $p[2] ); ?>"<?php echo $p[5] ? ' style="--wow-project-image:url(' . esc_url( get_theme_file_uri( 'assets/images/' . $p[5] ) ) . ')"' : ''; ?>>
 				<div class="wow-projects__info">
 					<div class="wow-projects__head">
 						<h3 class="wow-projects__name"><?php echo $p[0]; // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>

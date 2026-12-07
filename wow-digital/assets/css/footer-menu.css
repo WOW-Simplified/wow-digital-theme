@@ -190,7 +190,7 @@ html.js:not(.wow-no-reveal) .wow-footer-menu__item {
 	}
 
 	.wow-footer-menu__group {
-		flex: 0 1 343px; /* 343 como no Figma; só encolhe se faltar largura */
+		flex: 1 1 343px; /* 343 como no Figma; encolhe se faltar largura e cresce se sobrar (ecrãs mais largos que 1920), para o último grupo acabar na margem direita */
 		flex-direction: row;
 		align-items: flex-start;
 		gap: var(--wp--preset--spacing--32);

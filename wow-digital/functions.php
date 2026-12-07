@@ -78,9 +78,29 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		// A página inicial mostra a loading page (preloader) e bloqueia o scroll até ela sair.
-		$loading = is_front_page() ? " document.documentElement.classList.add('wow-loading');" : '';
+		// A página inicial mostra a loading page (preloader) e bloqueia o scroll até ela sair, só 1x por sessão do browser
+		// (sessionStorage 'wowPreloaded'). Com ?loading=... na URL mostra sempre (para testar). Sem sessionStorage, mostra sempre.
+		$loading = is_front_page()
+			? " try{var s=sessionStorage.getItem('wowPreloaded')==='1';if(!s){sessionStorage.setItem('wowPreloaded','1');}}catch(e){var s=false;}"
+				. " if(!s||/[?&]loading=/.test(location.search)){document.documentElement.classList.add('wow-loading');}"
+			: '';
 		echo "<script>document.documentElement.classList.add('js');" . $loading . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	0
+);
+
+// BETA: escala do desenho acima de 1920 x 1080 (ver assets/css/scale-beta.css). Desligada por defeito: o site é igual ao de sempre.
+// ?scale=beta liga (fica ligada na sessão do browser), ?scale=off desliga. Com ligada, o zoom do <html> é min(largura / 1920, altura / 1080)
+// e só se aplica quando é maior do que 1; acompanha o redimensionar da janela.
+add_action(
+	'wp_head',
+	function () {
+		$js = "(function(){var d=document.documentElement,on=true,m=/[?&]scale=(beta|on|off)/.exec(location.search);"
+			. "try{if(m){if(m[1]==='off'){sessionStorage.setItem('wowScale','off');}else{sessionStorage.removeItem('wowScale');}}on=sessionStorage.getItem('wowScale')!=='off';}catch(e){on=!(m&&m[1]==='off');}"
+			. "if(!on){return;}"
+			. "function a(){var z=Math.min(window.innerWidth/1920,window.innerHeight/1080);if(z>1.001){d.style.setProperty('--wow-zoom',z.toFixed(4));d.classList.add('wow-scale');}else{d.classList.remove('wow-scale');d.style.removeProperty('--wow-zoom');}}"
+			. "a();window.addEventListener('resize',a);})();";
+		echo '<script>' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	},
 	0
 );
@@ -182,6 +202,8 @@ add_action(
 		wp_enqueue_style( 'wow-digital-people', $uri . '/css/people.css', array( 'wow-digital-hero' ), $version( '/css/people.css' ) );
 		wp_enqueue_style( 'wow-digital-footer-menu', $uri . '/css/footer-menu.css', array( 'wow-digital-hero' ), $version( '/css/footer-menu.css' ) );
 		wp_enqueue_style( 'wow-digital-footer-end', $uri . '/css/footer-end.css', array( 'wow-digital-hero' ), $version( '/css/footer-end.css' ) );
+		// Beta da escala acima de 1920 x 1080: só tem efeito com a classe wow-scale no <html> (?scale=beta); por último, para ganhar às outras.
+		wp_enqueue_style( 'wow-digital-scale-beta', $uri . '/css/scale-beta.css', array( 'wow-digital-hero', 'wow-digital-solution', 'wow-digital-projects' ), $version( '/css/scale-beta.css' ) );
 
 		// Scroll e animações (GSAP + ScrollTrigger + Lenis); ver assets/vendor/README.md e a decisão P-003.
 		wp_enqueue_script( 'gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', $defer );

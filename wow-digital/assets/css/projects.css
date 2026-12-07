@@ -59,18 +59,29 @@
 	display: none;
 }
 
-/* Marcador: danger/200 do Figma (os cinco frames têm a mesma cor); os pares ficam danger/100 para se ver o deslize, até haver imagens. */
+/* Cada painel é uma fotografia (--wow-project-image, vem do padrão) com uma camada cinzenta a 20 % por cima e texto branco (Figma projects-*).
+   Sem imagem, ficam os marcadores danger/200 e danger/100. */
 .wow-projects__panel {
 	position: relative;
 	box-sizing: border-box;
 	flex: 0 0 100%;
 	padding: 16px 16px 152px;
 	background: var(--wp--preset--color--alerts-danger-200);
+	color: var(--wp--preset--color--white);
 	scroll-snap-align: start;
 }
 
 .wow-projects__panel.is-alt {
 	background: var(--wp--preset--color--alerts-danger-100);
+}
+
+.wow-projects__panel.has-image {
+	background: linear-gradient(rgba(64, 64, 64, 0.2), rgba(64, 64, 64, 0.2)), var(--wow-project-image) 50% 50% / cover no-repeat;
+}
+
+/* O recorte do Figma para o VDL (foto vertical): mostra a parte de baixo. */
+.wow-projects__panel[data-index="1"].has-image {
+	background-position: 0 0, 50% 82.3%;
 }
 
 .wow-projects__info {
@@ -151,11 +162,11 @@
 	gap: var(--wp--preset--spacing--8);
 	box-sizing: border-box;
 	height: 72px;
-	border: 1px solid var(--wp--preset--color--primary-900);
+	border: 1px solid var(--wp--preset--color--white);
 	background: var(--wp--preset--color--primary-200-20);
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
-	color: var(--wp--preset--color--primary-900);
+	color: var(--wp--preset--color--white);
 	font-family: var(--wp--preset--font-family--primary);
 	font-size: var(--wp--preset--font-size--subtitle);
 	font-weight: 500;
@@ -165,16 +176,23 @@
 }
 
 .wow-projects__view:hover {
-	background: var(--wp--preset--color--primary-200);
+	background: var(--wp--preset--color--primary-900);
 }
 
 .wow-projects__nav {
 	display: flex;
 }
 
+/* Prev / Next sobre a fotografia: contorno e texto brancos. */
 .wow-projects__nav .wow-btn {
 	flex: 1 1 0;
+	border-color: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--white);
 	cursor: pointer;
+}
+
+.wow-projects__nav .wow-btn:not([aria-disabled="true"]):hover {
+	background: var(--wp--preset--color--primary-900);
 }
 
 /* Prev: a seta fica à frente do texto e aponta para trás. */
@@ -184,7 +202,7 @@
 }
 
 .wow-projects__nav .wow-btn[aria-disabled="true"] {
-	opacity: 0.4;
+	opacity: 0.32; /* Figma: Prev / Next desativado a 32 % */
 	cursor: default;
 	pointer-events: none;
 }
@@ -254,6 +272,24 @@
 		height: 200px;
 		border-radius: 50%;
 		transform: rotate(15deg); /* o círculo e o texto rodam 15° no sentido dos ponteiros do relógio */
+		transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* Hover (Figma projects-buttons-hover): o círculo endireita (0°) e fica cheio em primary/900 com contorno e texto brancos;
+	   o botão Next passa ao mesmo fundo. (O ícone da mão no Figma é só indicativo de onde é o hover.) */
+	@media (hover: hover) {
+		.wow-projects__view:hover {
+			transform: rotate(0deg);
+			background: var(--wp--preset--color--primary-900);
+			border-color: var(--wp--preset--color--white);
+			color: var(--wp--preset--color--white);
+		}
+
+		.wow-projects__nav .wow-btn:not([aria-disabled="true"]):hover {
+			background: var(--wp--preset--color--primary-900);
+			border-color: var(--wp--preset--color--white);
+			color: var(--wp--preset--color--white);
+		}
 	}
 
 	.wow-projects__view span + span {
@@ -268,6 +304,7 @@
 
 	.wow-projects__nav .wow-btn {
 		flex: none;
+		transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 }
 

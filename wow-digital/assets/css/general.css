@@ -80,8 +80,27 @@
 	flex: 1 1 0;
 	min-width: 0;
 	min-height: 0;
-	/* Marcador: cor alerts-danger/100 do Figma, até haver imagens reais. */
+	position: relative;
+	overflow: hidden;
 	background: var(--wp--preset--color--alerts-danger-100);
+}
+
+/* Fotografias do Figma (general-*-hover): cada bloco tem a sua, cortada com cover. Vão numa camada própria para poderem fazer zoom (P-075) sem mexer na caixa. */
+.wow-general__image::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: center / cover no-repeat;
+	transform-origin: 50% 50%;
+	will-change: transform;
+}
+
+.wow-general__block:first-child .wow-general__image::before {
+	background-image: url("../images/general-hospitality.jpg");
+}
+
+.wow-general__block + .wow-general__block .wow-general__image::before {
+	background-image: url("../images/general-strategy.jpg");
 }
 
 /* ---------- Tablet: 1024–1535 (blocos empilhados, texto e imagem lado a lado) ---------- */
@@ -138,11 +157,27 @@
 	.wow-general__block.is-open {
 		background: var(--wp--preset--color--secondary-300);
 	}
+
+	/* Bloco aberto (hover): a fotografia faz um zoom lento e contínuo a partir do centro (P-075); ao sair volta ao tamanho de repouso, mais depressa. */
+	.wow-general__image::before {
+		transition: transform 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+	}
+
+	.wow-general__block.is-open .wow-general__image::before {
+		transform: scale(1.15);
+		transition: transform 16s cubic-bezier(0.3, 0.3, 0.6, 1); /* quase linear: continua a mexer enquanto o rato está no bloco */
+	}
 }
 
 /* Sem movimento: a mudança de largura é instantânea (JS) e o fundo muda sem transição. */
 @media (prefers-reduced-motion: reduce) {
 	.wow-general__block {
+		transition: none;
+	}
+
+	.wow-general__image::before,
+	.wow-general__block.is-open .wow-general__image::before {
+		transform: none;
 		transition: none;
 	}
 }

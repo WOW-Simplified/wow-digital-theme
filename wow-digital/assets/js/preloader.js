@@ -7,6 +7,9 @@
  *
  * Expõe window.wowReady (Promise): resolve quando a saída está a meio, para o hero começar as animações de entrada.
  * Se a página demorar a carregar, o logótipo espera parado, mas nunca mais de 2,5 s.
+ *
+ * Só aparece 1x por sessão do browser: a decisão é tomada no <head> (functions.php), que só põe a classe wow-loading na primeira visita
+ * (sessionStorage 'wowPreloaded'). Nas seguintes a classe não existe, o preloader fica escondido e o hero arranca logo.
  */
 ( function () {
 	'use strict';
