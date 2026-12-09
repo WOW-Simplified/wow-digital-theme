@@ -384,10 +384,18 @@
 		scroll-snap-type: none;
 	}
 
+	/* O desfoque do fundo (backdrop-filter) nos botões obrigava a recalcular o que está por baixo a cada frame enquanto os projetos deslizam: na cena fixa fica só a cor a 20 %. */
+	html.js .wow-projects:not(.is-static) .wow-projects__view,
+	html.js .wow-projects:not(.is-static) .wow-projects__nav .wow-btn {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
 	html.js .wow-projects:not(.is-static) .wow-projects__panel {
 		position: absolute;
 		inset: 0;
 		isolation: isolate; /* cada projeto é uma camada: o botão do 01 não fica por cima dos seguintes */
+		will-change: transform; /* camada própria na GPU: a fotografia não é repintada a cada frame da transição */
 	}
 }
 

@@ -34,8 +34,16 @@
 		return Math.max( 0, 0.45 * ( hero.offsetHeight - window.innerHeight ) );
 	}
 
+	var cached = -1;
+	window.addEventListener( 'resize', function () {
+		cached = -1;
+	} );
+
 	function update( y ) {
-		if ( y < threshold() ) {
+		if ( cached < 0 ) {
+			cached = threshold();
+		}
+		if ( y < cached ) {
 			setVisible( false );
 		} else if ( y < lastY - DELTA ) {
 			setVisible( true );

@@ -111,35 +111,83 @@
 		},
 		function ( context ) {
 			if ( context.conditions.desktop ) {
+				// A expansão (0 a 20 %) é livre, como no hero; só há paragens a partir do projeto 01.
+				function nearestStop( value ) {
+					if ( value < EXPAND ) {
+						return value;
+					}
+					var points = stops.concat( [ 1 ] );
+					return points.reduce( function ( best, point ) {
+						return Math.abs( point - value ) < Math.abs( best - value ) ? point : best;
+					}, points[ 0 ] );
+				}
+
+				var lenis = window.wowLenis;
+				var hasLenis = !! lenis && 'function' === typeof lenis.scrollTo && 'function' === typeof lenis.on;
+				var snapTimer = 0;
+				var onLenisScroll = null;
+
+				var triggerVars = {
+					id: 'wow-projects',
+					trigger: root,
+					start: 'top top',
+					end: 'bottom bottom',
+					scrub: true,
+					invalidateOnRefresh: true,
+					onUpdate: function ( self ) {
+							updateButtons();
+							// Depois da expansão o recorte é inset(0): fora dele a imagem inteira corre sem máscara (o recorte forçava o ecrã inteiro a ser composto a cada frame).
+							if ( self.progress >= EXPAND ) {
+								if ( 'none' !== media.style.clipPath ) {
+									media.style.clipPath = 'none';
+								}
+							}
+						},
+				};
+
+				if ( ! hasLenis ) {
+					// Sem Lenis: a paragem é do ScrollTrigger (a mais próxima do ponto onde o scroll acaba, sem projetar pela velocidade).
+					triggerVars.snap = {
+						snapTo: nearestStop,
+						duration: { min: 0.3, max: 0.8 },
+						inertia: false,
+						delay: 0.1,
+						ease: 'power2.inOut',
+					};
+				}
+
 				var tl = gsap.timeline( {
 					defaults: { ease: 'none' },
-					scrollTrigger: {
-						id: 'wow-projects',
-						trigger: root,
-						start: 'top top',
-						end: 'bottom bottom',
-						scrub: true,
-						invalidateOnRefresh: true,
-						snap: {
-							// A expansão (0 a 20 %) é livre, como no hero; só há paragens a partir do projeto 01.
-							snapTo: function ( value ) {
-								if ( value < EXPAND ) {
-									return value;
-								}
-								var points = stops.concat( [ 1 ] );
-								return points.reduce( function ( best, point ) {
-									return Math.abs( point - value ) < Math.abs( best - value ) ? point : best;
-								}, points[ 0 ] );
-							},
-							duration: { min: 0.3, max: 0.8 },
-							inertia: false, // a paragem é a mais próxima do ponto onde o scroll acaba, sem projetar pela velocidade
-							delay: 0.1,
-							ease: 'power2.inOut',
-						},
-						onUpdate: updateButtons,
-					},
+					scrollTrigger: triggerVars,
 				} );
 				scene = tl.scrollTrigger;
+
+				if ( hasLenis ) {
+					// Com Lenis a paragem também é do Lenis: o snap do ScrollTrigger mexia no scroll nativo enquanto o Lenis ainda
+					// estava a deslizar, e os dois movimentos misturavam-se (cortes na transição). Agora, quando o scroll assenta,
+					// o Lenis desliza suavemente até à paragem mais próxima: um só movimento.
+					var snapNow = function () {
+						if ( ! scene || scene.progress < EXPAND || scene.progress >= 1 ) {
+							return;
+						}
+						var target = scene.start + nearestStop( scene.progress ) * ( scene.end - scene.start );
+						var distance = Math.abs( target - lenis.scroll );
+						if ( distance < 2 ) {
+							return;
+						}
+						lenis.scrollTo( target, {
+							duration: Math.min( 1, Math.max( 0.5, distance / 1400 ) ),
+							easing: function ( t ) {
+								return 1 - Math.pow( 1 - t, 3 );
+							},
+						} );
+					};
+					onLenisScroll = function () {
+						window.clearTimeout( snapTimer );
+						snapTimer = window.setTimeout( snapNow, 120 );
+					};
+					window.addEventListener( 'scroll', onLenisScroll, { passive: true } ); // todo o scroll (roda, teclado, barra), não só o do Lenis
+				}
 
 				// O recorte inicial (quadrado de 360 centrado e encostado ao fundo) em píxeis: o GSAP não interpola bem calc().
 				tl.fromTo(
@@ -167,6 +215,10 @@
 				updateButtons();
 
 				return function () {
+					window.clearTimeout( snapTimer );
+					if ( onLenisScroll ) {
+						window.removeEventListener( 'scroll', onLenisScroll );
+					}
 					scene = null;
 					gsap.set( [ media, track ].concat( panels ), { clearProps: 'all' } );
 					updateButtons();

@@ -128,25 +128,37 @@
 	transition: opacity 0.3s var(--wow-blocks-ease), transform 0.6s var(--wow-blocks-ease);
 }
 
-/* "+" (tablet e mobile): abre o cartão. Figma: 24 x 24 no canto superior direito. */
+/* "+" (tablet e mobile): abre o cartão. Figma (Frame 2927 / 2926): botão redondo no canto superior direito, com contorno de 1 px primary/900 e fundo primary/200 (opaco, contraste corrigido
+   pelo Tiago no Figma); mobile 40 x 40 (a 24 do canto), tablet 56 x 56 (a 40); o ícone é sempre de 24 x 24. */
 .wow-blocks__plus {
 	position: absolute;
 	top: var(--wow-blocks-pad);
 	right: var(--wow-blocks-pad);
 	z-index: 2;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--primary-900);
+	border-radius: 200px;
+	background: var(--wp--preset--color--primary-200);
+	color: var(--wp--preset--color--primary-900);
+	cursor: pointer;
+	transition: transform 0.45s var(--wow-blocks-ease), background-color 0.3s var(--wow-blocks-ease), border-color 0.3s var(--wow-blocks-ease), color 0.3s var(--wow-blocks-ease);
+}
+
+.wow-blocks__plus::before {
+	content: "";
 	width: 24px;
 	height: 24px;
-	padding: 0;
-	border: 0;
-	background: var(--wp--preset--color--primary-900);
-	cursor: pointer;
+	background: currentColor;
 	-webkit-mask: url("../icons/indicators-actions-plus.svg") center / contain no-repeat;
 	mask: url("../icons/indicators-actions-plus.svg") center / contain no-repeat;
-	transition: transform 0.45s var(--wow-blocks-ease), background-color 0.3s var(--wow-blocks-ease);
 }
 
 .wow-blocks__card.is-open .wow-blocks__plus {
-	background: var(--wp--preset--color--white);
 	transform: rotate(45deg);
 }
 
@@ -209,6 +221,8 @@
 	.wow-blocks__plus {
 		top: 40px; /* Figma: a 40 do canto */
 		right: 40px;
+		width: 56px;
+		height: 56px;
 	}
 
 	.wow-blocks__cta {

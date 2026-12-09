@@ -760,7 +760,8 @@ html.js .wow-hero:not(.is-static) .wow-hero__cta .wow-btn {
 	.wow-hero {
 		--wow-wordmark-size: 15.8333vw; /* 304 / 1920 */
 		--wow-wordmark-lh: 0.8684; /* 264 / 304 */
-		--wow-hero-from: 68.6% 26.25% 0% 26.25%; /* 912 x 296 de 1920 x 944, centrada */
+		--wow-hero-from-top: 68.6%;
+		--wow-hero-from: var(--wow-hero-from-top) 26.25% 0% 26.25%; /* 912 x 296 de 1920 x 944, centrada */
 		--wow-hero-runway: 260svh;
 		--wow-marquee-duration: 65s; /* cerca de 40 px/s */
 	}
@@ -811,7 +812,7 @@ html.js .wow-hero:not(.is-static) .wow-hero__cta .wow-btn {
 	html.js .wow-hero:not(.is-static) .wow-hero__cta {
 		position: absolute;
 		right: var(--wow-hero-pad);
-		bottom: 0;
+		top: var(--wow-hero-from-top); /* alinhados a cima com o retângulo da imagem (Figma, Frame 2917) */
 		margin: 0;
 	}
 }
