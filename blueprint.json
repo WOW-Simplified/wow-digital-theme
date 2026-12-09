@@ -8,7 +8,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "git:directory",
-        "url": "https://github.com/maje-git/wow-digital-theme",
+        "url": "https://github.com/WOW-Simplified/wow-digital-theme",
         "ref": "main",
         "path": "wow-digital"
       },

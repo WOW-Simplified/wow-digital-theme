@@ -4,4 +4,4 @@ Tema de blocos WordPress (`wow-digital/`) e Blueprint para o WordPress Playgroun
 
 Pré-visualização no browser, sem instalar nada:
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/maje-git/wow-digital-theme/main/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/WOW-Simplified/wow-digital-theme/main/blueprint.json
