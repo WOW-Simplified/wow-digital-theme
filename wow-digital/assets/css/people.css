@@ -1,7 +1,7 @@
 /*
  * Secção 10 (people). Figma: frame "people" na homepage desktop (40031130:4533), tablet (40031134:6491) e mobile (40031134:6944).
  * Alturas 1856 / 1904 / 2072: padding e intervalos de 160 (desktop e tablet) ou 80 (mobile) à volta de faixa de imagens (248),
- * texto, faixa de imagens (248) e "A way of working…". Imagens: marcadores alerts-danger/200 de 440 x 248, sem raio, até haver fotografias;
+ * texto, faixa de imagens (248) e "A way of working…". Imagens: marcadores alerts-danger/200 de 440 x 248, sem raio, com as fotografias do Figma (P-081);
  * as faixas passam dos lados do ecrã (a secção corta o excesso: overflow-x clip, sem scroll horizontal).
  * Tipografia: título e subtítulo h-3 com a entrelinha E (40/64, 32/56, 24/40); texto 16/24; número subtitle / G; passo 16/24.
  */
@@ -36,9 +36,18 @@
 	flex: none;
 	width: 440px;
 	height: 248px;
-	background: var(--wp--preset--color--alerts-danger-200);
+	background: center / cover no-repeat var(--wp--preset--color--primary-700);
 	will-change: transform;
 }
+
+/* Fotografias do Figma (people 40031298:6099): faixa de cima (3) e faixa de baixo (4). */
+.wow-people__strip--a .wow-people__img:nth-child(1) { background-image: url("../images/people-1.jpg"); }
+.wow-people__strip--a .wow-people__img:nth-child(2) { background-image: url("../images/people-2.jpg"); }
+.wow-people__strip--a .wow-people__img:nth-child(3) { background-image: url("../images/people-3.jpg"); }
+.wow-people__strip--b .wow-people__img:nth-child(1) { background-image: url("../images/people-4.jpg"); }
+.wow-people__strip--b .wow-people__img:nth-child(2) { background-image: url("../images/people-5.jpg"); }
+.wow-people__strip--b .wow-people__img:nth-child(3) { background-image: url("../images/people-6.jpg"); }
+.wow-people__strip--b .wow-people__img:nth-child(4) { background-image: url("../images/people-7.jpg"); }
 
 /* ---------- Título e texto (mobile: em coluna, 343) ---------- */
 .wow-people__intro {
@@ -170,6 +179,7 @@ html.js:not(.wow-no-reveal) .wow-people__step {
 
 	.wow-people__title {
 		flex: 0 0 552px;
+		text-align: right; /* Figma tablet: título alinhado à direita, junto ao texto */
 	}
 
 	.wow-people__lead {
@@ -200,6 +210,7 @@ html.js:not(.wow-no-reveal) .wow-people__step {
 
 	.wow-people__title {
 		flex: 0 0 679px;
+		text-align: left; /* no desktop volta à esquerda (Figma) */
 	}
 
 	.wow-people__lead {

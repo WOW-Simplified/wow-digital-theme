@@ -61,10 +61,10 @@
 	border-right-width: 1px;
 }
 
-/* Marcador: cor alerts-danger/200 do Figma, até haver imagem. */
+/* Fotografia do Figma (booking-system 40031287:2685). */
 .wow-booking__image {
 	height: 192px;
-	background: var(--wp--preset--color--alerts-danger-200);
+	background: url("../images/booking-system.jpg") center / cover no-repeat var(--wp--preset--color--primary-700);
 }
 
 /* ---------- Tablet: 1024–1535 (coluna de 712; botões lado a lado; imagem de 960 x 536 por baixo) ---------- */
