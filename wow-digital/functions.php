@@ -105,6 +105,15 @@ add_action(
 	0
 );
 
+// Modo escuro: aplica a escolha guardada antes de pintar, para não piscar. Por defeito, claro.
+add_action(
+	'wp_head',
+	function () {
+		echo "<script>try{if(localStorage.getItem('wowTheme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	0
+);
+
 // Viewport: minimum-scale=1 impede o Chrome móvel de alargar o viewport de layout (e as unidades vw) quando algo sai do ecrã;
 // o zoom com os dedos continua permitido. O núcleo do WordPress já emite a sua etiqueta; esta vai no fim do <head>
 // para que, sendo a última, prevaleça em todas as propriedades.
@@ -204,6 +213,10 @@ add_action(
 		wp_enqueue_style( 'wow-digital-footer-end', $uri . '/css/footer-end.css', array( 'wow-digital-hero' ), $version( '/css/footer-end.css' ) );
 		// Beta da escala acima de 1920 x 1080: só tem efeito com a classe wow-scale no <html> (?scale=beta); por último, para ganhar às outras.
 		wp_enqueue_style( 'wow-digital-scale-beta', $uri . '/css/scale-beta.css', array( 'wow-digital-hero', 'wow-digital-solution', 'wow-digital-projects' ), $version( '/css/scale-beta.css' ) );
+
+		// Modo escuro (versão de teste, P-083): só atua com data-theme="dark" no <html>.
+		wp_enqueue_style( 'wow-digital-dark-mode', $uri . '/css/dark-mode.css', array( 'wow-digital-hero', 'wow-digital-scale-beta' ), $version( '/css/dark-mode.css' ) );
+		wp_enqueue_script( 'wow-digital-dark-mode', $uri . '/js/dark-mode.js', array(), $version( '/js/dark-mode.js' ), $defer );
 
 		// Scroll e animações (GSAP + ScrollTrigger + Lenis); ver assets/vendor/README.md e a decisão P-003.
 		wp_enqueue_script( 'gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', $defer );
