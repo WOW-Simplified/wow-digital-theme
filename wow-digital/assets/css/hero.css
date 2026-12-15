@@ -758,7 +758,7 @@ html.js .wow-hero:not(.is-static) .wow-hero__cta .wow-btn {
 
 /*
  * ---------- Tablet e mobile (< 1536): sem a cena de 100vh ----------
- * A secção 2 tem só a altura da imagem/vídeo, 1920 x 1080 ajustada à largura (16:9). O hero fica em fluxo normal:
+ * A secção 2 tem só a altura da imagem/vídeo, 1920 x 1080 ajustada à largura (16:9), em todo o intervalo entre desktop e mobile (P-084). O hero fica em fluxo normal:
  * a secção 1 seguida da imagem, que desliza com o scroll. O bloco B entra com atraso quando a imagem aparece
  * inteira (hero.js). Estas regras repõem o estado em fluxo também quando há JavaScript.
  * No tablet o bloco B fica por cima da imagem, no canto inferior direito. No mobile é mais alto do que a imagem
@@ -801,31 +801,6 @@ html.js .wow-hero:not(.is-static) .wow-hero__cta .wow-btn {
 		height: auto;
 		margin-top: var(--wp--preset--spacing--72);
 		clip-path: none;
-	}
-}
-
-/*
- * Tablet (1024–1535): as secções 1 e 2 juntas ocupam 100vh; a secção 2 (imagem) ocupa o que sobra da secção 1,
- * mesmo que não fique em 16:9 (decisão P-027). Com 1216 de altura dá os 568 do Figma. Abaixo de 240 a imagem pára de encolher.
- */
-@media (min-width: 1024px) and (max-width: 1535.98px) {
-	.wow-hero,
-	.wow-hero__stage {
-		min-height: 100vh;
-		min-height: 100svh;
-	}
-
-	.wow-hero__media {
-		display: flex;
-		flex: 1 1 auto;
-		flex-direction: column;
-		min-height: 240px;
-	}
-
-	.wow-hero__image {
-		flex: 1 1 auto;
-		aspect-ratio: auto;
-		min-height: 0;
 	}
 }
 
