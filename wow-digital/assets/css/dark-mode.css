@@ -24,14 +24,37 @@
 }
 
 .wow-theme-switch button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
 	margin: 0;
-	padding: 8px 16px;
+	padding: 0;
 	border: 0;
 	border-radius: 999px;
 	background: transparent;
 	color: #454f63;
 	font: inherit;
 	cursor: pointer;
+}
+
+/* Ícones do Figma (sun / moon, 24px, traço 1px): máscara com currentColor; 0,5px alinha o traço à grelha */
+.wow-theme-switch__icon {
+	display: block;
+	width: 24px;
+	height: 24px;
+	background: currentColor;
+	-webkit-mask: var(--wow-icon) 0.5px 0.5px / 24px 24px no-repeat;
+	mask: var(--wow-icon) 0.5px 0.5px / 24px 24px no-repeat;
+}
+
+.wow-theme-switch button[data-mode="light"] .wow-theme-switch__icon {
+	--wow-icon: url("../icons/indicators-general-sun.svg");
+}
+
+.wow-theme-switch button[data-mode="dark"] .wow-theme-switch__icon {
+	--wow-icon: url("../icons/indicators-general-moon.svg");
 }
 
 .wow-theme-switch button[aria-pressed="true"] {

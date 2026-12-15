@@ -24,7 +24,7 @@
 	box.className = 'wow-theme-switch';
 	box.setAttribute('role', 'group');
 	box.setAttribute('aria-label', 'Aspeto do site');
-	box.innerHTML = '<button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button>';
+	box.innerHTML = '<button type="button" data-mode="light" aria-label="Light" title="Light"><span class="wow-theme-switch__icon" aria-hidden="true"></span></button><button type="button" data-mode="dark" aria-label="Dark" title="Dark"><span class="wow-theme-switch__icon" aria-hidden="true"></span></button>';
 	box.addEventListener('click', function (e) {
 		var b = e.target.closest('button[data-mode]');
 		if (b) { apply(b.getAttribute('data-mode')); }
