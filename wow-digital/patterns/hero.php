@@ -35,7 +35,7 @@
 <!-- wp:group {"className":"wow-hero__media"} -->
 <div class="wp-block-group wow-hero__media"><!-- wp:group {"className":"wow-hero__image"} -->
 <div class="wp-block-group wow-hero__image"><!-- wp:html -->
-<video class="wow-hero__video" src="<?php echo esc_url( get_theme_file_uri( 'assets/videos/hero-simulacao.webm' ) ); ?>" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<video class="wow-hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="<?php echo esc_url( get_theme_file_uri( 'assets/videos/hero-previa-v3.mp4' ) ); ?>" type="video/mp4"><source src="<?php echo esc_url( get_theme_file_uri( 'assets/videos/hero-simulacao.webm' ) ); ?>" type="video/webm"></video>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 
