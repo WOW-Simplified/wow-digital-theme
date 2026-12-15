@@ -90,7 +90,8 @@ html[data-theme="dark"] .wow-blocks__bg,
 html[data-theme="dark"] .wow-blocks__panel,
 html[data-theme="dark"] .wow-blocks__head,
 html[data-theme="dark"] .wow-blocks__text,
-html[data-theme="dark"] .wow-hero__card-text {
+html[data-theme="dark"] .wow-hero__card-text,
+html[data-theme="dark"] .wow-hero__watch {
 	--wp--preset--color--white: #ffffff;
 	--wp--preset--color--primary-900: #1d2433;
 	--wp--preset--color--primary-200-20: rgba(214, 223, 231, 0.2);

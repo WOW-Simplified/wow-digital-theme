@@ -241,6 +241,7 @@ add_action(
 			$version( '/js/hero.js' ),
 			$defer
 		);
+		wp_enqueue_script( 'wow-digital-video-modal', $uri . '/js/video-modal.js', array( 'wow-digital-smooth-scroll' ), $version( '/js/video-modal.js' ), $defer );
 		wp_enqueue_script(
 			'wow-digital-reveal',
 			$uri . '/js/reveal.js',

@@ -410,6 +410,99 @@ html.wow-underline-js .wow-btn--text .wow-btn__label::after {
 	object-fit: cover;
 }
 
+/* Botão que abre o vídeo num pop-up (video-modal.js). Figma (video-starter): "Video" + play-circle, 110 x 40, a 32 do canto superior
+   esquerdo (desktop e tablet); no mobile só o ícone, 40 x 40, no canto inferior direito a 8. Fundo e contorno como os outros botões. */
+.wow-hero__watch {
+	--wow-icon: url("../icons/indicators-actions-play-circle.svg");
+	position: absolute;
+	top: var(--wp--preset--spacing--32);
+	left: var(--wp--preset--spacing--32);
+	z-index: 1;
+	border-color: var(--wp--preset--color--white); /* Figma: contorno, texto e ícone brancos (neutral/bw/white) */
+	color: var(--wp--preset--color--white);
+	cursor: pointer;
+}
+
+/* Ícone nítido: o círculo (21 px de diâmetro, traço de 1 px) fica a meio de dois pixels e aparece esbatido; 0,5 px alinha-o à grelha. */
+.wow-hero__watch::after {
+	-webkit-mask-position: 0.5px 0.5px;
+	mask-position: 0.5px 0.5px;
+}
+
+/* Hover provisório (o Figma não o desenha): o fundo ganha um pouco de corpo, mantendo o texto branco legível. */
+.wow-hero__watch:hover {
+	background: rgba(214, 223, 231, 0.4);
+}
+
+@media (max-width: 1023.98px) {
+	.wow-hero__watch {
+		top: auto;
+		right: var(--wp--preset--spacing--8);
+		bottom: var(--wp--preset--spacing--8);
+		left: auto;
+		box-sizing: border-box;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+	}
+
+	/* Só o ícone: o texto fica para leitores de ecrã. */
+	.wow-hero__watch-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
+/* Pop-up do vídeo (criado por video-modal.js, fora do hero). */
+.wow-video-modal {
+	box-sizing: border-box;
+	width: min(1200px, calc(100vw - 32px));
+	max-width: none;
+	max-height: none;
+	margin: auto;
+	padding: 0;
+	border: 0;
+	background: #000;
+	color: #fff;
+	overflow: visible;
+}
+
+.wow-video-modal::backdrop {
+	background: rgba(17, 22, 32, 0.8);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+.wow-video-modal__video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: #000;
+}
+
+.wow-video-modal__close {
+	position: absolute;
+	right: 0;
+	bottom: 100%;
+	margin-bottom: 8px;
+	border-color: #fff;
+	background: transparent;
+	color: #fff;
+	cursor: pointer;
+}
+
+.wow-video-modal__close::after {
+	display: none;
+}
+
+.wow-video-modal__close:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.wow-hero__video {
 		display: none; /* sem movimento: fica só o fundo do marcador */
